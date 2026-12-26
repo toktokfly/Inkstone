@@ -1,0 +1,148 @@
+#First steps|Choose a layout, put your words inside the document, then style only the words that need it.
+:Start a document
+\documentclass{article}|Chooses the layout for a short paper. Put this first. Use book for a longer work with chapters.
+\usepackage{lmodern}|Loads the Latin Modern fonts. Package lines belong above the document opening, in the preamble.
+\begin{document}|Starts the printable body. Your first sentence goes after this line.
+\end{document}|Closes the body. Put this after your last sentence.
+\textbf{words}|A backslash starts a command. Braces hold the part it acts on. Here, only “words” becomes bold.
+:Spacing and special characters
+First\\Second|Starts a new line in the same paragraph. A single Return in the source usually acts like a space.
+One blank line|Starts a new paragraph. Press Return twice between sentences.
+Rain % check later|A bare % hides the rest of the line. Only Rain prints.
+20\%   \$8   A \& B|Prints 20%, $8 and A & B. Keep the backslash directly beside the symbol you want to print.
+\#2   file\_name|Prints #2 and file_name. Escape the number sign and underscore in ordinary text.
+:Choose a type style
+\textbf{Important}|Makes Important bold. The letters bf stand for boldface.
+\emph{really}|Adds emphasis, usually italics. Inside italic text it usually switches back to upright.
+\texttt{notes.tex}|Uses typewriter text. Each character takes the same width. The name is text followed by tt.
+\textbf{My \emph{idea}}|Makes both words bold and emphasizes idea as well. Close the inner braces first.
+#Document structure|A heading names a part of your paper. A list groups entries. Choose the structure that matches your purpose.
+:Store details above the document opening
+\title{Field notes}|Stores the title. Replace Field notes with your own words. This line alone prints nothing.
+\author{A. Lee}|Stores the name to print below the title.
+\date{June 8}|Sets a fixed date. Use \date{} to hide the date or \date{\today} to show the compilation date.
+:Print and organize the body
+\maketitle|Prints the stored title, author and date. Put it after \begin{document}.
+\section{Weather}|Creates a numbered main heading, such as 1 Weather. The text in braces is yours to choose.
+\subsection{Wind}|Creates a smaller heading under the current section, such as 1.1 Wind. Empty braces create an empty heading.
+\section*{Thanks}|The star removes the number and normally keeps this heading out of the contents.
+\tableofcontents|Lists numbered headings with their page numbers. Inkstone compiles twice to update the list.
+:Build a list
+\usepackage{lmodern}|Loads fonts for the bullet symbols in Inkstone. Put this in the preamble.
+\begin{enumerate} … \end{enumerate}|Opens and closes a numbered list. Put one or more entries between these lines.
+\begin{itemize} … \end{itemize}|Opens and closes a bullet list. To nest it, place the pair inside an existing numbered entry.
+\item Pack lunch|Starts one entry in the current list. The surrounding list determines whether it gets a number or a bullet.
+:Check the structure
+\begin{name} … \end{name}|The names must match. If you open a second list inside the first, close the inner list before starting the next outer entry.
+#Math essentials|Choose where the formula belongs first. Then put the math commands between the opening and closing markers.
+:Choose math mode
+The radius is \(r\).|Keeps r in the sentence. The backslash and parentheses mark the beginning and end of inline math.
+\[ y=x+1 \]|Centers the equation on its own line. The square brackets do not appear in the PDF.
+:Control what moves
+x^2|Raises the next character to make x². The caret is Shift and 6 on a US keyboard.
+a_1|Lowers the next character to make a₁. This is called a subscript.
+x^{n+1}   a_{12}|Braces move a whole group. Without braces, x^12 raises only the 1 and leaves the 2 at normal height.
+:Name Greek letters
+\pi r|Prints π followed by r. The space tells LaTeX where the command name ends.
+\alpha   \beta   \Delta|Prints α, β and Δ. Capitalization matters. The uppercase D in Delta gives the capital letter.
+:Build a formula from parts
+\frac{3}{8}|Makes a stacked fraction. The first group goes on top and the second goes underneath.
+\sqrt{x+1}|Puts a square root over the entire sum x+1.
+\sqrt[3]{t}|Takes the cube root of t. The optional number in brackets sets the degree of the root.
+\frac{1}{\sqrt{y}}|Uses a command inside another command. The square root of y is the denominator.
+\left( \frac{a}{b} \right)|Grows the parentheses to fit the fraction. Pair each left with a right, including the delimiter on each side.
+#Advanced math|Large operators use limits. Aligned equations, matrices and cases use the same two row and column markers.
+:Operators in math mode
+\sum_{j=1}^5 j|Adds j as it runs from 1 through 5. The lower index says where to start and the upper index says where to stop.
+\int_0^3 t\,\mathrm{d}t|Draws an integral from 0 to 3. The last t identifies the variable of integration.
+\mathrm{d}|Keeps the d upright while nearby variables remain slanted.
+x\,y   and   x\qquad y|A backslash and comma add a thin space. The qquad command adds a much wider gap.
+5\ \text{meters}|A backslash followed by a space inserts a word space. The text command keeps the unit upright in math.
+x > 2   and   x < 2|Greater than and less than both exclude 2. Type these signs directly in math mode.
+x\ge 2   or   x\geq 2|Writes x ≥ 2. Read it as “2 or above.” The bar includes 2.
+x\le 2   or   x\leq 2|Writes x ≤ 2. Read it as “2 or below.” The bar includes 2.
+:Align several equations
+\usepackage{amsmath}|Load this package in the preamble for align, pmatrix, cases and text. Extra practice also loads \usepackage{amssymb} for more symbols.
+\begin{align} … \end{align}|Aligns multiple numbered equations. It already supplies math mode, so leave off the display brackets.
+\begin{align*} … \end{align*}|The star removes equation numbers. Alignment still works.
+x+1 &= 4 \\ x &= 3|The & marks where to line up each row. The two backslashes finish the first row.
+:Build grids inside display math
+\begin{pmatrix} … \end{pmatrix}|Creates a matrix with parentheses. The p stands for parentheses.
+1 & 2 \\ 3 & 4|The ampersand moves right one column. The double backslash moves down to the next row.
+\begin{cases} … \end{cases}|Groups several rules under one left brace. Each row gives the value, then &, then its condition.
+x & \text{if } x\ge 0|A single cases row. The space after if belongs inside the braces so the next variable stays separate.
+#Tables and figures|Use a grid to align cells. Use a figure to group an illustration and caption. Give numbered objects keys so you can refer to them.
+:Arrange cells
+\begin{tabular}{lr} … \end{tabular}|Creates two columns. Each letter sets one column’s alignment. Use l for left, c for center and r for right.
+Tea & 2 \\ Milk & 4|The & separates cells. Two backslashes end a row. Here Tea and Milk are in the first column.
+\\ \hline|Ends a row and draws a horizontal line below it. Put hline at a row boundary.
+\begin{center} … \end{center}|Centers a whole block, such as the grid. The column letters still control alignment inside the grid.
+:Place and size an illustration
+\usepackage{graphicx}|Loads image and resizing commands in the preamble.
+\begin{figure}[htbp] … \end{figure}|Keeps a picture and its caption together. The optional letters suggest here, top, bottom or a page of floats.
+\centering|Centers following material within the current group or environment. Place it before the picture.
+\rule{3cm}{1cm}|Draws a solid rectangle, width first and height second.
+.5\linewidth|Means half the available width of the current line.
+\resizebox{.5\linewidth}{!}{Hi}|Resizes Hi to half the line width. The ! lets LaTeX calculate the height without distorting the object.
+\includegraphics{photo.png}|Places an image from a file. Use this in a project with the image available. Inkstone’s preview has no external image files.
+\caption{Rainfall}|Prints the description and assigns the figure a number.
+:Refer to numbered objects
+\begin{equation} … \end{equation}|Displays one numbered equation. It already supplies math mode.
+\label{fig:rain}|Saves the current number under a unique key. Put it after \caption{Rainfall} or \section{Weather}, or inside a numbered equation.
+Figure~\ref{fig:rain}|Prints the figure number. The tilde makes a space that keeps the word and number on the same line.
+page~\pageref{fig:rain}|Prints the page containing the label. Check the exact key if you see two question marks.
+#Custom commands|Options change the page. Definitions let you reuse a name or a pattern. Put both in the preamble before using them.
+:Layout and color
+\documentclass[12pt,letterpaper]{article}|Sets the base font size and paper size. Standard article accepts 10pt, 11pt or 12pt. An option such as 100pt is ignored.
+{\fontsize{18pt}{22pt}\selectfont Hi}|Sets Hi at 18 points with a 22-point baseline distance. Use a scalable font such as Latin Modern. The outer braces keep the change local.
+\usepackage[margin=1in]{geometry}|Sets every page margin to one inch. Use cm for centimeters. Options go in brackets before the package name.
+\usepackage{xcolor}|Enables named colors. Load it once before the document begins.
+\textcolor{blue}{Lake}|Colors Lake blue. The color goes first and the text goes second.
+:Define shortcuts, then use them
+\newcommand{\club}{Chess Club}|Defines a new command. Typing \club in the body prints Chess Club. Custom names only work after you define them.
+\newcommand{\greet}[1]{Hello, #1}|The [1] declares one input. The placeholder #1 marks where that input will appear.
+\greet{Kai}|Calls the greeting you defined above. The result is Hello, Kai.
+\newcommand{\pair}[2]{(#1,#2)}|Defines two inputs. After this definition, \pair{x}{y} produces (x,y).
+\newcommand{\sq}[1]{(#1)^2}|Creates a math shortcut. In math mode, \sq{a+b} prints the square of the entire parenthesized sum.
+:Statements and reasoning
+\usepackage{amsthm}|Loads proof formatting and theorem tools.
+\newtheorem{claim}{Claim}|Defines a numbered statement. The first name is used in the source. The second is the heading a reader sees.
+\begin{claim} … \end{claim}|Holds a statement after you define claim. The heading and statement number appear automatically.
+\newtheorem{lemma}{Lemma}|Defines another statement type. Use \begin{lemma} and \end{lemma} around its text.
+\begin{proof} … \end{proof}|Adds a proof heading and a closing square. You supply the reasoning in between.
+#Sources and debugging|Links point to web pages. Citations point to entries in your document. Match names exactly when tracking down errors.
+:Web links and notes
+\usepackage{hyperref}|Enables clickable links. Load it near the end of the preamble.
+\href{https://example.org}{Visit}|Makes Visit clickable. Put the destination first and the words readers see second.
+\url{https://example.org}|Displays the address itself as a link.
+\footnote{Checked in May.}|Places a small number here and prints the note at the foot of the page. Use Page view to see it.
+:Credit a source
+\begin{thebibliography}{9}|Starts a manual list of references. The 9 reserves the width of one digit. Use 99 for two-digit labels.
+\bibitem{atlas} A. Lee, Maps.|Starts one entry. The word atlas is its private key. Write the public source details after the braces.
+\emph{Maps}|Emphasizes the title. Leave the private key unchanged.
+\end{thebibliography}|Closes the source list after the last entry.
+See~\cite{atlas}.|Prints the source number where you cite it. A question mark can mean the key differs from the one in bibitem.
+:Read the first error
+\textbf{Ice}|Undefined control sequence often means a typo like \texbf or a missing package. Check the command spelling first.
+\(x^2\)|Missing $ can mean a caret or underscore was used in ordinary text. Put the whole formula in math mode.
+\begin{center} … \end{center}|The end name must match the most recent open environment. Close an inner region before its parent.
+\item Tea|Lonely item means no active list. Use \begin{enumerate} for numbers or \begin{itemize} for bullets. Close with \end{enumerate} or \end{itemize}.
+#Final projects|Use this page as a checklist for a short report. Store the details, print the title, present evidence, then cite your sources.
+:Set up the article
+\documentclass{article}|Chooses a short-paper layout. Load \usepackage{amsmath} here if you need aligned equations.
+\title{Rain}   \author{J. Lee}|Stores the report name and writer in the preamble.
+\begin{document}   \maketitle|Opens the body and prints the stored title block.
+\begin{abstract} … \end{abstract}|Puts a short summary after the title and before your first section.
+\section{Measurements}|Starts a numbered section. Use another section for your interpretation.
+:Present your evidence
+\begin{equation} … \end{equation}|Numbers one equation. Inside math, \frac{a}{b} places a above b.
+\begin{align*} … \end{align*}|Lines up multiple rows without numbering. Use & before the equals signs and \\ between rows.
+\begin{table} … \end{table}|The outer container lets the caption and the grid move together. Use \centering inside to center them.
+\caption{Times} \label{tab:time}|The caption creates a table number. The label saves it. Keep them in this order.
+\begin{tabular}{lr} … \end{tabular}|The inner grid aligns the actual cells. Use & between columns and \\ between rows.
+Table~\ref{tab:time}|Prints the table number in your sentence. Follow it with an observation about the data.
+:Finish the paper
+\cite{atlas}|Points to a source by key. Place the citation near the idea you used.
+\begin{thebibliography}{9}|Opens a reference list for single-digit labels. Add one \bibitem{atlas} followed by that source’s details.
+\end{thebibliography}|Closes the bibliography. Check that every cited key has a matching entry.
+\end{document}|Closes the report. Save the .tex file for editing and export the PDF for reading.

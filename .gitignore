@@ -1,0 +1,7 @@
+/build/
+*.app/
+.DS_Store
+*.xcuserstate
+.env*
+*.log
+*.aux

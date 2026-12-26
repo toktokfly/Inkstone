@@ -1,0 +1,508 @@
+[
+  {
+    "name": "From source to page",
+    "why": "A .tex file contains your instructions and the words you want to print. A compiler turns that file into a PDF. Look for Hello, world! on both sides.\nA backslash starts a command. Braces hold its input. The first line chooses the article layout. The lines above the document opening are called the preamble.\nThe begin and end lines mark the body. Text after a percent sign on a line is a private comment. Try finding the comment in the example.",
+    "example": "\\documentclass{article}\n\\begin{document}\n% A note for myself\nHello, world!\n\\end{document}",
+    "task": "Write a full article with First draft in the body and a comment on its own line.",
+    "hint": "Pair the opening environment with an end command using the same name. A comment starts with %.",
+    "checks": [
+      "article",
+      "First draft",
+      "COMMENT"
+    ],
+    "start": "\\documentclass{article}\n\\begin{document}\n",
+    "steps": [
+      "Write an article from scratch with document boundaries and the words First draft inside.",
+      "Rewrite the full file. Add a comment on a separate line inside the document.",
+      "Write the full file once more. Check that the note stays off the page."
+    ]
+  },
+  {
+    "name": "Paragraphs & special characters",
+    "why": "A single return usually acts like a space. Leave an empty line between two paragraphs. LaTeX handles wrapping and indentation.\nSome characters have jobs. A percent sign starts a comment, an ampersand aligns cells and a dollar sign switches math mode. Prefix each with a backslash to print it literally.\nUse the same escape for a literal underscore or number sign. Look at the PDF to see which backslashes disappear.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\nWe saved 20\\% on tea \\& coffee.\n\nThe receipt says \\$8. Item \\#2.\n\\end{document}",
+    "task": "Write two paragraphs. Include 50% in the first and $12 in the second. Print both symbols literally.",
+    "hint": "Leave a completely empty line. Put the escape before the symbol, even when it comes after a number.",
+    "checks": [
+      "50\\%",
+      "PARA",
+      "\\$12"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Write a sentence containing 50%. Find the escape character in the example.",
+      "Leave a blank line. Write a second paragraph with $12. Make the dollar sign print literally.",
+      "Preview both paragraphs. Check that you can see both symbols."
+    ]
+  },
+  {
+    "name": "Emphasis & type",
+    "why": "Use emph to stress a word, textbf for bold and texttt for a typewriter face. Each command acts on its braced argument.\nRead nested commands from the inside out. Closing a brace returns to the surrounding style. Keep the final punctuation outside if it should stay plain.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\nA \\textbf{very \\emph{small}} change.\n\nSave as \\texttt{notes.tex}.\n\\end{document}",
+    "task": "Write a sentence with an emphasized word inside a bold phrase. Give a .tex filename in typewriter style.",
+    "hint": "Open the outer bold group first. Close the inner emphasis before closing the bold group.",
+    "checks": [
+      "\\textbf{",
+      "NEST",
+      "\\texttt{",
+      ".tex"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Write a sentence. Choose a phrase and make it bold.",
+      "Choose one word inside the bold phrase to emphasize. Check which braces belong together.",
+      "Add a .tex filename in typewriter style."
+    ]
+  },
+  {
+    "name": "Title block",
+    "why": "Declare title, author and date in the preamble. Declarations store information. The maketitle command prints it inside the document.\nAn empty date argument suppresses the date. Use today with a backslash for the compilation date or enter a fixed date as text.",
+    "example": "\\documentclass{article}\n\\title{Field notes}\n\\author{A. River}\n\\date{}\n\\begin{document}\n\\maketitle\nA walk by the lake.\n\\end{document}",
+    "task": "Create a title block with your own title and pen name. Set a fixed date of December 23 and print the block.",
+    "hint": "Keep the three declarations above the body. Add the printing command after the document begins.",
+    "checks": [
+      "\\title{",
+      "\\author{",
+      "\\date{December 23}",
+      "\\maketitle"
+    ],
+    "start": "\\documentclass{article}\n\n\\begin{document}\n\n\\end{document}",
+    "steps": [
+      "Create space above the document opening. Give your article a title there. The page stays empty until step 3.",
+      "Add a pen name and the date December 23 beneath the title declaration.",
+      "Inside the document, print your title block. Preview the result."
+    ]
+  },
+  {
+    "name": "Headings & contents",
+    "why": "Describe hierarchy with section and subsection. LaTeX assigns numbers and keeps them in sequence when you move text.\nA star after a heading command suppresses numbering and usually leaves it out of the contents. The contents list reads a file from a previous run. This app compiles twice for you.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\tableofcontents\n\\section{Weather}\n\\subsection{Wind}\nA calm day.\n\\section*{Thanks}\n\\end{document}",
+    "task": "Build a contents list, two numbered sections and one subsection under the first. Finish with an unnumbered heading.",
+    "hint": "Use the star between the command name and its argument.",
+    "checks": [
+      "\\tableofcontents",
+      "\\section{",
+      "\\subsection{",
+      "\\section{",
+      "\\section*{"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Write a contents list and your first numbered section.",
+      "Add a subsection under that heading. Then add a second numbered section.",
+      "Finish with an unnumbered heading. Preview the contents to see what was included."
+    ]
+  },
+  {
+    "name": "Lists within lists",
+    "why": "An environment has matching begin and end commands. Use itemize for bullets and enumerate for steps. Each entry begins with item.\nPut a second environment inside the parent entry to make a nested list. Close the most recently opened environment first.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\n\\begin{itemize}\n\\item Prepare\n  \\begin{enumerate}\n  \\item Wash\n  \\item Dry\n  \\end{enumerate}\n\\item Store\n\\end{itemize}\n\\end{document}",
+    "task": "Make a numbered list of two steps. Put a bulleted list of two supplies inside the first step.",
+    "hint": "Reverse the example’s environment types. Finish the supplies before starting step two.",
+    "checks": [
+      "\\begin{enumerate}",
+      "\\item",
+      "\\begin{itemize}",
+      "\\item",
+      "\\item",
+      "\\end{itemize}",
+      "\\item",
+      "\\end{enumerate}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Make a numbered list with two steps. Use the inner list in the example as a guide.",
+      "Between your two steps, add a bulleted list of two supplies.",
+      "Check each list has its own ending. Preview the indentation."
+    ]
+  },
+  {
+    "name": "Two math modes",
+    "why": "Inline math belongs in a sentence. Surround it with backslash-parenthesis delimiters. Display math gets a centered line with backslash-square brackets.\nInside math, letters are variables and ordinary spaces are ignored. A caret raises a superscript. Keep punctuation where the sentence needs it.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\nA square has side \\(s\\). Its area is\n\\[ A=s^2. \\]\n\\end{document}",
+    "task": "Introduce r in inline math. Then display the circle area formula A = πr².",
+    "hint": "The Greek letter pi is a command named pi. Put the exponent after the radius.",
+    "checks": [
+      "\\(r\\)",
+      "\\[",
+      "A=",
+      "\\pi",
+      "r^2",
+      "\\]"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Write a sentence introducing r in inline math.",
+      "On a new line, set up display math for the area formula.",
+      "Write A = πr² inside the display. Use the command named pi for π."
+    ]
+  },
+  {
+    "name": "Indices & Greek letters",
+    "why": "An underscore lowers an index. A caret raises a power. Each takes just one token unless you group several with braces.\nType a Greek letter by name. Command names are case sensitive. Leave a space before the next letter to separate it from the name.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\[ \\alpha_{12} + t^{n+1} = \\Delta t \\]\n\\end{document}",
+    "task": "Display beta with index 20 plus x raised to k+2. Group both multi-character inputs.",
+    "hint": "Use the lowercase Greek name. Check whether the 0 and the +2 sit at the right height.",
+    "checks": [
+      "\\[",
+      "\\beta_{20}",
+      "+x^{k+2}",
+      "\\]"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Open a math display. Try a lowercase beta with the index 20.",
+      "Add x raised to k+2. Group the whole exponent.",
+      "Preview your work. Which characters sit above or below the baseline?"
+    ]
+  },
+  {
+    "name": "Fractions & roots",
+    "why": "A fraction takes two groups in sequence, numerator then denominator. Each can contain more commands.\nA square root has one required group. An optional index in square brackets before it changes the degree. Paired left and right commands scale parentheses to fit tall content.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\[ \\left(\\frac{\\sqrt[3]{a}}{b+1}\\right)^2 \\]\n\\end{document}",
+    "task": "Display a fraction with numerator x+1 and denominator the square root of y+2. Wrap the fraction in automatically sized parentheses.",
+    "hint": "Sketch the two empty fraction groups first. Nest the root inside the second.",
+    "checks": [
+      "\\[",
+      "\\left(",
+      "\\frac{x+1}{\\sqrt{y+2}}",
+      "\\right)",
+      "\\]"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Start a display with a fraction. Put x+1 above the fraction bar.",
+      "Put the square root of y+2 below the bar.",
+      "Use the scaling commands from the guide for parentheses around the fraction."
+    ]
+  },
+  {
+    "name": "Sums & integrals",
+    "why": "Use sum and int for large operators. The same subscript and superscript syntax supplies lower and upper limits.\nThe command made of a backslash and comma adds a thin space before a differential. Use mathrm for an upright d.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\[ \\sum_{j=0}^{m} j^2 \\qquad\n   \\int_0^2 t\\,\\mathrm{d}t \\]\n\\end{document}",
+    "task": "Display a sum of i from i=1 to n. Then display an integral of x² from 0 to 1 with a thin space and upright d before x.",
+    "hint": "Group the whole lower limit of the sum. The integral uses the same two limit markers.",
+    "checks": [
+      "\\sum_{i=1}^n i",
+      "\\int_0^1 x^2",
+      "\\,",
+      "\\mathrm{d}x"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Start with a sum of i. Give it a lower limit of i=1 and an upper limit of n.",
+      "In a second display, integrate x² from 0 to 1.",
+      "Add the thin space and upright d before x. Compare the spacing with the example."
+    ]
+  },
+  {
+    "name": "Aligned derivations",
+    "why": "Load amsmath in the preamble to add align. It already supplies display math, so keep it outside other math delimiters.\nAn ampersand marks the alignment point before each equals sign. Two backslashes end a row. The star removes equation numbers.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{amsmath,amssymb}\n\\begin{document}\n\\begin{align*}\n3x+6 &= 12 \\\\\n3x &= 6\n\\end{align*}\n\\end{document}",
+    "task": "Use unnumbered align to show 2a + 4 = 10, then 2a = 6, then a = 3. Line up all three equals signs.",
+    "hint": "Put one alignment mark in each row and a double backslash between rows.",
+    "checks": [
+      "\\begin{align*}",
+      "2a+4&=10",
+      "\\\\",
+      "2a&=6",
+      "\\\\",
+      "a&=3",
+      "\\end{align*}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{amsmath,amssymb}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Start an unnumbered alignment. Enter the first row, 2a + 4 = 10.",
+      "Add a second row for 2a = 6. Mark the alignment point before the equals sign.",
+      "Add a = 3 as the last row. Preview the three equals signs."
+    ]
+  },
+  {
+    "name": "Matrices & cases",
+    "why": "Inside display math, pmatrix wraps a grid in parentheses. Separate columns with an ampersand and rows with two backslashes.\nIn math mode, x\\ge 5 means x ≥ 5 (5 or above). The command x\\le 5 means x ≤ 5 (5 or below). Both include 5. The signs > and < exclude it. Each cases row puts an output before & and its condition after &.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{amsmath,amssymb}\n\\begin{document}\n\\[ M=\\begin{pmatrix}\n2 & 3 \\\\ 4 & 5\n\\end{pmatrix} \\]\n\\[ f(x)=\\begin{cases}\nx & \\text{if } x\\ge 0 \\\\\n0 & \\text{otherwise}\n\\end{cases} \\]\n\\end{document}",
+    "task": "Display a 2 by 2 identity matrix (ones on the diagonal, zeros elsewhere). Then use cases for absolute value, x for nonnegative inputs and −x otherwise.",
+    "hint": "Use a plain keyboard minus sign. Give each branch a value and a condition separated by &.",
+    "checks": [
+      "\\begin{pmatrix}",
+      "1&0\\\\0&1",
+      "\\begin{cases}",
+      "x&",
+      "\\ge",
+      "0",
+      "\\\\",
+      "-x&",
+      "\\text{"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{amsmath,amssymb}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Build the two-row identity matrix. Put ones on the diagonal and zeros elsewhere.",
+      "Start a separate display for absolute value. Write the case for nonnegative x.",
+      "Add the other case. Check that the conditions appear in the second column."
+    ]
+  },
+  {
+    "name": "Build a table",
+    "why": "Use tabular to set a grid. Its argument gives one alignment per column, l for left, c for center and r for right.\nSeparate cells with & and end rows with two backslashes. Use hline at a row boundary for a horizontal rule. The center environment centers the entire grid.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\begin{center}\n\\begin{tabular}{lr}\nFruit & Count \\\\ \\hline\nPear & 8 \\\\\nFig & 12\n\\end{tabular}\n\\end{center}\n\\end{document}",
+    "task": "Make a three-column grid with left, center and right alignment. Give it a header, a rule and two rows of data.",
+    "hint": "Each row of a three-column table has two ampersands.",
+    "checks": [
+      "\\begin{tabular}{lcr}",
+      "&",
+      "&",
+      "\\\\",
+      "\\hline",
+      "&",
+      "&",
+      "\\\\",
+      "&",
+      "&",
+      "\\end{tabular}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Set up a grid with left, center and right column alignment.",
+      "Write a header row and put a horizontal rule below it.",
+      "Fill two rows of data. Count the separators in each row."
+    ]
+  },
+  {
+    "name": "Figures & scale",
+    "why": "A figure is a float. LaTeX can move it to fit the page. The optional htbp suggests here, top, bottom or a separate float page.\nLoad graphicx to resize content or import an image. A rule draws a solid rectangle with width then height. In resizebox, ! preserves the aspect ratio. A real image would use \\includegraphics[width=.5\\linewidth]{photo.png} with a file alongside the source.\nUse centering inside the figure and describe the image with caption.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{graphicx}\n\\begin{document}\n\\begin{figure}[htbp]\n\\centering\n\\resizebox{.4\\linewidth}{!}{\\rule{3cm}{1cm}}\n\\caption{A scale sample}\n\\end{figure}\n\\end{document}",
+    "task": "Build a centered figure with a caption. Resize a 4 cm by 1 cm rule to half the line width, keeping its proportions.",
+    "hint": "Use .5 as the width multiplier. The third resizebox argument contains the entire rule command.",
+    "checks": [
+      "\\begin{figure}",
+      "\\centering",
+      "\\resizebox{.5\\linewidth}{!}{\\rule{4cm}{1cm}}",
+      "\\caption{",
+      "\\end{figure}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{graphicx}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Create a figure and center its contents.",
+      "Draw a rule 4 cm wide and 1 cm high. Resize it to half a line while keeping its shape.",
+      "Add a caption before the figure ends."
+    ]
+  },
+  {
+    "name": "Labels & references",
+    "why": "A label records the most recent numbered object. Place it after a heading or caption, or inside a numbered equation. Give each label a unique key.\nUse ref for the number and pageref for its page. A tilde keeps the preceding word attached to the number. Two question marks often mean a missing key or a pending second run.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\section{Observations}\\label{sec:obs}\nRead Section~\\ref{sec:obs} on\npage~\\pageref{sec:obs}.\n\\end{document}",
+    "task": "Create a numbered equation containing v = d/t as a stacked fraction. Label it eq:speed and refer to its number and page in prose below.",
+    "hint": "Use the equation environment without a star. Match all three keys exactly.",
+    "checks": [
+      "\\begin{equation}",
+      "v=\\frac{d}{t}",
+      "\\label{eq:speed}",
+      "\\end{equation}",
+      "~\\ref{eq:speed}",
+      "~\\pageref{eq:speed}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Make a numbered equation for v = d/t. Use a stacked fraction.",
+      "Put a label named eq:speed inside the equation.",
+      "Refer to its number and page below. Use a tilde before each reference."
+    ]
+  },
+  {
+    "name": "Layout & packages",
+    "why": "The class sets defaults. Square brackets hold options such as base font size and paper size. Braces select the class.\nLoad geometry once to change margins. Use xcolor to color a short group. A package must be loaded before its commands are used.",
+    "example": "\\documentclass[11pt,a4paper]{article}\n\\usepackage[margin=2cm]{geometry}\n\\usepackage{xcolor}\n\\begin{document}\n\\textcolor{blue}{Ocean}\n\\end{document}",
+    "task": "Set a 12pt article on letterpaper. Use geometry for 1in margins and xcolor for a red word.",
+    "hint": "Keep the options in the order given. The color name and the text go in separate groups.",
+    "checks": [
+      "[12pt,letterpaper]{article}",
+      "[margin=1in]{geometry}",
+      "{xcolor}",
+      "\\textcolor{red}{"
+    ],
+    "start": "\\documentclass{article}\n\n\\begin{document}\n\n\\end{document}",
+    "steps": [
+      "Set the article options to 12pt and letterpaper.",
+      "Load geometry for 1in margins. Then load xcolor.",
+      "Choose a word in the document and make it red."
+    ]
+  },
+  {
+    "name": "Reusable commands",
+    "why": "A newcommand definition gives a name and replacement text. The optional number in brackets tells LaTeX how many inputs to expect.\nInside the definition, #1 stands for the first input and #2 for the second. Make changes in one place and all uses follow. Define math shortcuts in the preamble and use them inside math.",
+    "example": "\\documentclass{article}\n\\newcommand{\\pair}[2]{(#1,#2)}\n\\begin{document}\n\\( \\pair{x}{y} \\)\n\\end{document}",
+    "task": "Define a one-input command named sq that squares a parenthesized input. Use it on a+b and on t in math mode.",
+    "hint": "Inside the replacement group, put the first placeholder inside parentheses and put the exponent outside.",
+    "checks": [
+      "\\newcommand{\\sq}[1]{(#1)^2}",
+      "\\sq{a+b}",
+      "\\sq{t}"
+    ],
+    "start": "\\documentclass{article}\n\n\\begin{document}\n\n\\end{document}",
+    "steps": [
+      "Before the document, declare a command named sq with one input.",
+      "Describe the output using a placeholder. Square the parenthesized input.",
+      "Try your command on a+b and on t inside math mode."
+    ]
+  },
+  {
+    "name": "Theorems & proofs",
+    "why": "The amsthm package provides proof and a closing square. Define a numbered statement with newtheorem in the preamble. The first group names the environment and the second is its printed heading.\nA proof can mix ordinary sentences with inline math. Explain the link between your steps so the reader can follow the reasoning.",
+    "example": "\\documentclass{article}\n\\usepackage{amsthm}\n\\newtheorem{claim}{Claim}\n\\begin{document}\n\\begin{claim}Zero is even.\\end{claim}\n\\begin{proof}We have \\(0=2(0)\\).\\end{proof}\n\\end{document}",
+    "task": "Define a lemma environment headed Lemma. State a simple true fact and justify it in a proof containing inline math. Check the reasoning yourself.",
+    "hint": "Use lowercase for the environment name. The printed heading starts with a capital letter.",
+    "checks": [
+      "\\newtheorem{lemma}{Lemma}",
+      "\\begin{lemma}",
+      "\\end{lemma}",
+      "\\begin{proof}",
+      "\\(",
+      "\\)",
+      "\\end{proof}"
+    ],
+    "start": "\\documentclass{article}\n\\usepackage{amsthm}\n\n\\begin{document}\n\n\\end{document}",
+    "steps": [
+      "Define a numbered environment named lemma with the heading Lemma.",
+      "Write a short statement you know to be true in that environment.",
+      "Justify it in a proof. Use inline math for a step of your reasoning."
+    ]
+  },
+  {
+    "name": "Notes & links",
+    "why": "A footnote places a marker in the sentence and prints the note below. Put the note text in its argument.\nLoad hyperref near the end of the preamble. Use href for a URL with custom display text and url for a visible address.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{hyperref}\n\\begin{document}\nRead the \\href{https://www.latex-project.org/}{project page}.\\footnote{Start with the documentation.}\n\\end{document}",
+    "task": "Link the words Learn LaTeX to https://www.learnlatex.org/en/ and add your own footnote afterward.",
+    "hint": "The destination comes first. Keep the trailing slash in the address.",
+    "checks": [
+      "\\href{https://www.learnlatex.org/en/}{Learn LaTeX}",
+      "\\footnote{"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{hyperref}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Look at the two groups in the link example. Put https://www.learnlatex.org/en/ in the destination group.",
+      "Use Learn LaTeX as the visible text.",
+      "Write a footnote after the link. Preview the full page to find it."
+    ]
+  },
+  {
+    "name": "Cite a source",
+    "why": "A citation points to a key. In a short document thebibliography can hold the entries directly. Its argument is a sample of the widest label, so 9 works for single digits.\nStart each entry with bibitem and its key, then write the source details. Larger projects often keep records in a .bib file and run BibTeX or Biber separately. This studio uses the single-file method.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\nSee the manual~\\cite{lamport}.\n\\begin{thebibliography}{9}\n\\bibitem{lamport} Leslie Lamport,\n\\emph{LaTeX: A Document Preparation System}.\n\\end{thebibliography}\n\\end{document}",
+    "task": "Cite a source with key guide. Add a matching bibliography entry with Learn LaTeX in emphasis and the site address.",
+    "hint": "Use the same lowercase key in the citation and the entry.",
+    "checks": [
+      "\\cite{guide}",
+      "\\begin{thebibliography}{9}",
+      "\\bibitem{guide}",
+      "\\emph{Learn LaTeX}",
+      "https://www.learnlatex.org/en/"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Write a sentence that cites a source with the key guide.",
+      "Add a bibliography and an entry with the same key.",
+      "Emphasize Learn LaTeX in the entry and include https://www.learnlatex.org/en/."
+    ]
+  },
+  {
+    "name": "Debug a broken file",
+    "why": "Read the first compiler error. The line number tells you where the compiler noticed trouble. Trace back to the nearest command or opening delimiter.\nUndefined control sequence often means a misspelling or missing package. Missing $ suggests math in ordinary text. An environment ending error points to mismatched names. Repair one issue and compile again.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\n\\begin{itemize}\n\\item \\textbf{Area} is \\(s^2\\).\n\\end{itemize}\n\\end{document}",
+    "task": "Rewrite the broken example as a complete working file. Use a numbered list, make Area bold and typeset x squared in inline math.",
+    "hint": "Compare the command spelling with the example, then inspect math delimiters and the closing environment.",
+    "checks": [
+      "\\begin{enumerate}",
+      "\\item",
+      "\\textbf{Area}",
+      "\\(x^2\\)",
+      "\\end{enumerate}"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\usepackage{lmodern}\n\\begin{document}\n\\begin{enumerate}\n\\item \\texbf{Area} is x^2.\n\\end{itemize}\n\\end{document}",
+    "steps": [
+      "Find the broken sample in the guide. Retype a complete corrected article, starting with the bold command spelling.",
+      "Preview again. Put the expression for x squared inside inline math.",
+      "Make the closing list name match the opening one. Keep the numbered list."
+    ]
+  },
+  {
+    "name": "Build an article",
+    "why": "Start with the small example below. Keep it open while you write. You can look up any earlier example in the guide without leaving your draft.\nAdd one piece at a time. Preview after each change. When you feel ready, try one familiar part without looking.",
+    "example": "\\documentclass{article}\n\\begin{document}\nA minimal article.\n\\end{document}",
+    "task": "From a blank file, create an article with title, author and printed title block. Add a section and a displayed fraction.",
+    "hint": "Recall the four commands in the Day 2 title lesson. Keep the fraction inside display delimiters.",
+    "checks": [
+      "{article}",
+      "\\title{",
+      "\\author{",
+      "\\maketitle",
+      "\\section{",
+      "\\[",
+      "\\frac{",
+      "\\]"
+    ],
+    "start": "% Write here",
+    "steps": [
+      "Use the guide’s first example to start an article. Leave space for a title block.",
+      "Select Title block in the guide. Add your title, author and printing command.",
+      "Add a section and a displayed fraction. Look up Fractions & roots whenever you need it."
+    ]
+  },
+  {
+    "name": "Write a lab note",
+    "why": "Plan a short chain of evidence. Introduce a measurement, give a formula, show values and interpret them. Reuse a label so the prose stays correct if numbering changes.\nThe example shows a table float. Its caption numbers the table. Put units in the column headings and check the arithmetic independently.",
+    "example": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n\\begin{table}[htbp]\n\\centering\n\\caption{Travel}\\label{tab:trip}\n\\begin{tabular}{rr}\nTime (s) & Distance (m) \\\\\n2 & 6\n\\end{tabular}\n\\end{table}\nSee Table~\\ref{tab:trip}.\n\\end{document}",
+    "task": "Write a section with a numbered equation, then a table with a caption, label and at least two data rows. Refer to that table by key and explain one trend.",
+    "hint": "Put the caption and label before tabular. Use two row breaks for the header and first data row.",
+    "checks": [
+      "\\section{",
+      "\\begin{equation}",
+      "\\end{equation}",
+      "\\begin{table}",
+      "\\caption{",
+      "\\label{",
+      "\\begin{tabular}",
+      "\\\\",
+      "\\\\",
+      "\\end{tabular}",
+      "\\end{table}",
+      "\\ref{"
+    ],
+    "start": "\\documentclass[12pt]{article}\n\\usepackage[margin=1in]{geometry}\n\\begin{document}\n% Write here\n\\end{document}",
+    "steps": [
+      "Start a section for your measurement. Add a numbered equation for the relationship.",
+      "Make a table with a caption and label. Include a header and two rows of data.",
+      "Refer to the table by its key. Explain one trend in your own words."
+    ]
+  },
+  {
+    "name": "Your first publication",
+    "why": "Write a one-page explanation of something you know. Outline a question, an argument and a conclusion. Use a source you have actually read. The example illustrates an abstract, a short summary of the whole piece.\nBuild in passes. Get the structure compiling, add the math, then add references. Read the PDF at full size. Look for missing symbols, awkward breaks and unsupported claims.\nExport the source and PDF. Revisit one part another day and try changing the topic. Use your notes whenever you need them.",
+    "example": "\\documentclass{article}\n\\begin{document}\n\\begin{abstract}\nWe compare two ways to measure speed.\n\\end{abstract}\n\\end{document}",
+    "task": "Start from scratch. Include a title and author, printed title, abstract, two sections with an aligned derivation in the first, a citation in the second and a matching bibliography. Review the prose and math yourself.",
+    "hint": "Load amsmath. Use at least two aligned rows. Finish with a manual bibliography. Revisit Days 4 and 7 if needed.",
+    "checks": [
+      "\\title{",
+      "\\author{",
+      "\\maketitle",
+      "\\begin{abstract}",
+      "\\end{abstract}",
+      "\\section{",
+      "\\begin{align",
+      "&",
+      "\\\\",
+      "&",
+      "\\end{align",
+      "\\section{",
+      "\\cite{",
+      "\\begin{thebibliography}",
+      "\\bibitem{"
+    ],
+    "start": "% Write here",
+    "steps": [
+      "Use From source to page and Title block in the guide to start an article. Load amsmath and print a title and author.",
+      "Write an abstract, then a section with at least two aligned rows. See Aligned derivations.",
+      "Write your second section and cite a source. See Cite a source to add its matching bibliography.",
+      "Review the page. Export both the source and the PDF when ready."
+    ]
+  }
+]

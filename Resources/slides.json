@@ -1,0 +1,923 @@
+[
+  [
+    {
+      "slot": 0,
+      "title": "Choose a layout",
+      "why": "LaTeX turns a source file into a page. The first line selects the article layout. The begin and end lines mark where printable words go. A backslash starts a command and braces hold its input.",
+      "example": "\\documentclass{article}\n\\begin{document}\nMorning\n\\end{document}",
+      "task": "Write a whole article with one word of your own in the body.",
+      "rule": "\\\\documentclass\\{article\\}",
+      "starter": ""
+    },
+    {
+      "slot": 20,
+      "title": "Open the document",
+      "why": "The command begin opens a named region. The name document marks the start of the part your reader will see. Everything above this line is setup, called the preamble.",
+      "example": "\\begin{document}",
+      "task": "Rewrite the whole file. Place an opening document line immediately before the printable text.",
+      "rule": "\\\\begin\\{document\\}",
+      "starter": ""
+    },
+    {
+      "slot": 999,
+      "title": "Close the document",
+      "why": "Every region needs a matching end. Keep the same name in braces. Your printable text will go between the two boundaries.",
+      "example": "\\end{document}",
+      "task": "Write the whole file again. Close the printable body with the same environment name you opened.",
+      "rule": "\\\\end\\{document\\}",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Print your first words",
+      "why": "Type your own words between the two document boundaries. Compiling turns the file into a PDF.",
+      "example": "The park is quiet.",
+      "task": "Write one line of your own using plain words. Check it to see your first PDF.",
+      "rule": "[^{}\\\\%\\n]+",
+      "starter": ""
+    },
+    {
+      "slot": 42,
+      "title": "Leave yourself a note",
+      "why": "A percent sign hides the rest of its line. This lets you leave a reminder in your file without showing it to the reader.",
+      "example": "% Check the spelling",
+      "task": "Add your own comment beginning with %. The PDF should stay the same.",
+      "rule": "%[^{}\\\\%\\n]+",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Start a paragraph",
+      "why": "A single Return usually acts like a space. A completely empty line starts a new paragraph. The example shows two sentences separated by an empty line.",
+      "example": "Rain fell.\n\nWe went home.",
+      "task": "Type two short sentences with a blank line between them. Press Return twice after the first sentence.",
+      "rule": "[^{}\\\\%\\n]+\\s*\\n\\s*\\n\\s*[^{}\\\\%\\n]+",
+      "starter": ""
+    },
+    {
+      "slot": 51,
+      "title": "Print a percent sign",
+      "why": "A bare % starts a comment. Put a backslash before it to print the symbol instead. This is called escaping a character.",
+      "example": "20\\%",
+      "task": "Write any whole number followed by a visible percent sign.",
+      "rule": "[0-9]+\\\\%",
+      "starter": ""
+    },
+    {
+      "slot": 8,
+      "title": "Add a font package",
+      "why": "A package gives LaTeX extra tools. The usepackage command loads one in the setup area. The lmodern font package lets Inkstone print special symbols like the dollar sign.",
+      "example": "\\usepackage{lmodern}",
+      "task": "Add this setup line above the document opening. Your other lines stay in place.",
+      "rule": "\\\\usepackage\\{lmodern\\}",
+      "starter": ""
+    },
+    {
+      "slot": 52,
+      "title": "Write a price",
+      "why": "A dollar sign usually starts math. A backslash before it makes a literal currency sign. The number comes after the sign.",
+      "example": "\\$3",
+      "task": "Write a whole-dollar price. Include the backslash.",
+      "rule": "\\\\\\$[0-9]+",
+      "starter": ""
+    },
+    {
+      "slot": 53,
+      "title": "Join two names",
+      "why": "An ampersand normally separates table cells. Escape it with a backslash to print it in a sentence.",
+      "example": "Tea \\& coffee",
+      "task": "Join two words of your choice with a printed ampersand.",
+      "rule": "[^{}\\\\%\\n]+[ \\t]*\\\\\\&[ \\t]*[^{}\\\\%\\n]+",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 60,
+      "title": "Make a word bold",
+      "why": "The command textbf makes the letters inside its braces heavier. The bf means boldface. The braces themselves do not print.",
+      "example": "\\textbf{Notice}",
+      "task": "Write the full command with your own word in bold.",
+      "rule": "\\\\textbf\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 61,
+      "title": "Emphasize a phrase",
+      "why": "The command emph stresses its argument, usually by slanting the letters. Its effect stops at the closing brace.",
+      "example": "\\emph{very quiet}",
+      "task": "Emphasize a short phrase of your own.",
+      "rule": "\\\\emph\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 60,
+      "title": "Nest one style inside another",
+      "why": "You can change part of an already bold phrase. Close the inner emphasis first, then close the bold group. Retype the phrase with both styles.",
+      "example": "\\textbf{A \\emph{new} idea}",
+      "task": "Edit your bold line. Keep one ordinary word inside bold before an emphasized word.",
+      "rule": "\\\\textbf\\{[^{}\\\\%\\n]+\\\\emph\\{[^{}\\\\%\\n]+\\}[^{}\\\\%\\n]*\\}",
+      "starter": ""
+    },
+    {
+      "slot": 62,
+      "title": "Show a filename",
+      "why": "The command texttt gives each character the same width, like a typewriter. It makes filenames easy to spot.",
+      "example": "\\texttt{notes.tex}",
+      "task": "Type a filename ending in .tex in typewriter style. Use letters or digits for the name.",
+      "rule": "\\\\texttt\\{[A-Za-z0-9]+\\.tex\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 10,
+      "title": "Store the title",
+      "why": "Put title in the preamble above the document opening. It stores the title until you print it. Write one ordinary sentence in the body for now.",
+      "example": "\\title{A winter walk}",
+      "task": "Give your article a title. Type the full command above the document opening.",
+      "rule": "\\\\title\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 11,
+      "title": "Name the writer",
+      "why": "The author command stores a name alongside the title. Like the title, it is information for the layout to use later.",
+      "example": "\\author{Jo Lee}",
+      "task": "Add a pen name using the author command.",
+      "rule": "\\\\author\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 12,
+      "title": "Choose a date",
+      "why": "The date command lets you choose the exact text under the author. Its argument can contain ordinary words and digits.",
+      "example": "\\date{March 2}",
+      "task": "Store a date of your choice.",
+      "rule": "\\\\date\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 25,
+      "title": "Print the title block",
+      "why": "The setup is ready. Inside the document, maketitle assembles the title, author and date. It needs no braces because you already supplied the details.",
+      "example": "\\maketitle",
+      "task": "Add the printing command inside the body. Check the PDF for all three details.",
+      "rule": "\\\\maketitle",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 40,
+      "title": "Create a main heading",
+      "why": "The section command adds a heading and numbers it. Each new section gets the next number automatically.",
+      "example": "\\section{Preparation}",
+      "task": "Add a numbered section with your own heading.",
+      "rule": "\\\\section\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Add a smaller heading",
+      "why": "A subsection sits under the most recent section. LaTeX uses a number such as 1.1 to show the relationship.",
+      "example": "\\subsection{Supplies}",
+      "task": "Give your section a smaller heading.",
+      "rule": "\\\\subsection\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 80,
+      "title": "Leave a heading unnumbered",
+      "why": "A star between section and the opening brace removes the number and keeps this heading out of the usual contents list.",
+      "example": "\\section*{Thanks}",
+      "task": "Add an unnumbered closing heading.",
+      "rule": "\\\\section\\*\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 26,
+      "title": "Build the contents list",
+      "why": "The tableofcontents command reads numbered headings and lists their pages. Inkstone runs LaTeX twice so the list can find your headings.",
+      "example": "\\tableofcontents",
+      "task": "Insert the command just after the title. Look for the two numbered headings in the PDF.",
+      "rule": "\\\\tableofcontents",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Make a numbered list",
+      "why": "An environment is a region between matching begin and end lines. The name enumerate switches on numbering. Each item command starts an entry. A list needs at least one entry.",
+      "example": "\\begin{enumerate}\n\\item Wash\n\\end{enumerate}",
+      "task": "Type this three-line structure with your own first action.",
+      "rule": "\\\\begin\\{enumerate\\}\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{enumerate\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Add another entry",
+      "why": "A second item command creates entry 2 automatically. Keep it inside the same pair of boundaries.",
+      "example": "\\item Dry",
+      "task": "Insert a second item on its own line before the list ends.",
+      "rule": "\\\\begin\\{enumerate\\}\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{enumerate\\}",
+      "starter": ""
+    },
+    {
+      "slot": 8,
+      "title": "Prepare the bullet symbols",
+      "why": "The lmodern font package includes the bullet symbol for your next list. A package is loaded once above the document opening.",
+      "example": "\\usepackage{lmodern}",
+      "task": "Add the font package line in the setup area.",
+      "rule": "\\\\usepackage\\{lmodern\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Nest a bullet list",
+      "why": "The itemize environment gives bullets. Place it inside the first numbered entry, before the second item. Close the bullet list before the numbered list continues.",
+      "example": "\\begin{itemize}\n\\item Towel\n\\end{itemize}",
+      "task": "Insert this small list between your two numbered entries. Choose your own supply.",
+      "rule": "\\\\begin\\{enumerate\\}\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\begin\\{itemize\\}\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{itemize\\}\\s*\\\\item[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{enumerate\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 40,
+      "title": "Put math inside a sentence",
+      "why": "Backslash and opening parenthesis start inline math. Backslash and closing parenthesis return to words. The variable stays on the same line as your text.",
+      "example": "The side is \\(s\\).",
+      "task": "Write a sentence ending with one variable in inline math and a period.",
+      "rule": "[^{}\\\\%\\n]+\\\\\\([^{}\\\\%\\n]+\\\\\\)\\.",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Display a formula",
+      "why": "Use square brackets after the backslashes to give a formula a centered line of its own. These brackets mark the math and do not print.",
+      "example": "\\[ y=x+1 \\]",
+      "task": "Display a simple equality. Use letters and numbers on each side.",
+      "rule": "\\\\\\[[ \\t]*[^{}\\\\%\\n]+=[^{}\\\\%\\n]+[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 42,
+      "title": "Raise a power",
+      "why": "Inside math, a caret moves the next character up. Type Shift and 6 for a caret. A power of 2 means squared.",
+      "example": "\\[ x^2 \\]",
+      "task": "Display a single variable squared.",
+      "rule": "\\\\\\[[ \\t]*[A-Za-z0-9]+\\^2[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 43,
+      "title": "Write a Greek letter",
+      "why": "The command pi prints π. Leave a space after pi before another letter so LaTeX knows where its name ends.",
+      "example": "\\[ \\pi d \\]",
+      "task": "Display pi multiplied by a variable. Leave a space after the command.",
+      "rule": "\\\\\\[[ \\t]*\\\\pi[ \\t]*[A-Za-z0-9]+[ \\t]*\\\\\\]",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 45,
+      "title": "Lower an index",
+      "why": "An underscore moves the next character below the line. Use Shift and the minus key. A lowered label is called a subscript.",
+      "example": "\\[ a_1 \\]",
+      "task": "Display a variable with a one-digit subscript.",
+      "rule": "\\\\\\[[ \\t]*[A-Za-z0-9]+_[0-9][ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 45,
+      "title": "Group an index",
+      "why": "Without braces only the first digit moves down. Group multiple digits with curly braces so they move together.",
+      "example": "\\[ a_{12} \\]",
+      "task": "Revise your last display to use a two-digit subscript in braces.",
+      "rule": "\\\\\\[[ \\t]*[A-Za-z0-9]+_\\{[0-9]{2}\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 46,
+      "title": "Group a power",
+      "why": "Braces after a caret keep a sum together as one exponent. Both the plus sign and the number move up.",
+      "example": "\\[ t^{n+1} \\]",
+      "task": "Display a variable raised to a sum of a letter and a number.",
+      "rule": "\\\\\\[[ \\t]*[A-Za-z0-9]+\\^\\{[A-Za-z0-9]+\\+[0-9]+\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 47,
+      "title": "Name another Greek letter",
+      "why": "The lowercase name beta gives β. A subscript after the command attaches to the Greek letter.",
+      "example": "\\[ \\beta_3 \\]",
+      "task": "Display beta with a one-digit index.",
+      "rule": "\\\\\\[[ \\t]*\\\\beta_[0-9][ \\t]*\\\\\\]",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Stack a fraction",
+      "why": "The frac command has two inputs. The first group goes above the bar and the second goes below it.",
+      "example": "\\[ \\frac{3}{8} \\]",
+      "task": "Display a fraction using two whole numbers.",
+      "rule": "\\\\\\[[ \\t]*\\\\frac\\{[0-9]+\\}\\{[0-9]+\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 51,
+      "title": "Draw a square root",
+      "why": "The sqrt command draws a root over its entire argument. Its braces set where the bar stops.",
+      "example": "\\[ \\sqrt{x+1} \\]",
+      "task": "Display the square root of a sum.",
+      "rule": "\\\\\\[[ \\t]*\\\\sqrt\\{[A-Za-z0-9]+\\+[A-Za-z0-9]+\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Put a root in a fraction",
+      "why": "A command can be the input to another command. Replace the bottom number with a root containing that number. Close the root before the denominator.",
+      "example": "\\[ \\frac{3}{\\sqrt{8}} \\]",
+      "task": "Retype your earlier fraction to put a square root around its denominator.",
+      "rule": "\\\\\\[[ \\t]*\\\\frac\\{[0-9]+\\}\\{\\\\sqrt\\{[0-9]+\\}\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Grow the parentheses",
+      "why": "The commands left and right measure the expression and resize the parentheses. Each command needs its own parenthesis beside it.",
+      "example": "\\left( x \\right)",
+      "task": "Inside the display, surround your fraction with a matching pair of automatically sized parentheses.",
+      "rule": "\\\\\\[[ \\t]*\\\\left\\(\\\\frac\\{[0-9]+\\}\\{\\\\sqrt\\{[0-9]+\\}\\}\\\\right\\)[ \\t]*\\\\\\]",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 40,
+      "title": "Draw a sum",
+      "why": "In display math, sum draws the large summation sign. The term after it is what you add.",
+      "example": "\\[ \\sum j \\]",
+      "task": "Display a sum with one letter after the command.",
+      "rule": "\\\\\\[[ \\t]*\\\\sum[ \\t]*[A-Za-z0-9]+[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Set the limits",
+      "why": "The lower index tells you where to start. The upper tells you where to stop. Use braces around the whole starting condition.",
+      "example": "\\[ \\sum_{j=1}^5 j \\]",
+      "task": "Edit your sum. Start your variable at 1 and choose a one-digit upper limit.",
+      "rule": "\\\\\\[[ \\t]*\\\\sum_\\{[A-Za-z0-9]+=1\\}\\^[0-9]+[ \\t]*[A-Za-z0-9]+[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Set up an integral",
+      "why": "The int command draws an integral sign. As with a sum, the underscore gives the lower limit and the caret gives the upper limit.",
+      "example": "\\[ \\int_0^3 t \\]",
+      "task": "Display an integral from zero to a one-digit upper limit, followed by a variable.",
+      "rule": "\\\\\\[[ \\t]*\\\\int_0\\^[0-9]+[ \\t]*[A-Za-z0-9]+[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Finish the differential",
+      "why": "A backslash and comma insert a thin space. The command mathrm keeps the differential d upright. Follow it with the variable you integrated.",
+      "example": "\\,\\mathrm{d}t",
+      "task": "Add a spaced differential just before the closing display marker. Match your variable.",
+      "rule": "\\\\\\[[ \\t]*\\\\int_0\\^[0-9]+[ \\t]*[A-Za-z0-9]+\\\\,\\\\mathrm\\{d\\}[A-Za-z0-9]+[ \\t]*\\\\\\]",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 8,
+      "title": "Load a package",
+      "why": "A package supplies extra commands. Loading amsmath in the preamble gives us the align environment for writing equations in rows.",
+      "example": "\\usepackage{amsmath}",
+      "task": "Add the package line in the preamble.",
+      "rule": "\\\\usepackage\\{amsmath\\}",
+      "starter": ""
+    },
+    {
+      "slot": 45,
+      "title": "Choose an alignment point",
+      "why": "The align environment already provides math mode. Its star turns off numbering. The ampersand marks the spot to align, just before the equals sign.",
+      "example": "\\begin{align*}\n3x &= 9\n\\end{align*}",
+      "task": "Write one unnumbered aligned row with an equals sign.",
+      "rule": "\\\\begin\\{align\\*\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&=[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{align\\*\\}",
+      "starter": ""
+    },
+    {
+      "slot": 45,
+      "title": "Continue on a second row",
+      "why": "Two backslashes finish a row. Put the ampersand before the second equals sign too. Now the two equals signs will line up.",
+      "example": "3x &= 9 \\\\\nx &= 3",
+      "task": "Rewrite the inside of your alignment to show two rows. End just the first with two backslashes.",
+      "rule": "\\\\begin\\{align\\*\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&=[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&=[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{align\\*\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Create a matrix",
+      "why": "Inside display math, pmatrix surrounds a grid with parentheses. An ampersand moves to the next column and a double backslash starts the next row.",
+      "example": "\\[ \\begin{pmatrix}\n1 & 2 \\\\\n3 & 4\n\\end{pmatrix} \\]",
+      "task": "Type a two-row matrix with two numbers per row.",
+      "rule": "\\\\\\[[ \\t]*\\\\begin\\{pmatrix\\}\\s*[0-9]+[ \\t]*\\&[ \\t]*[0-9]+[ \\t]*\\\\\\\\\\s*[0-9]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{pmatrix\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 51,
+      "title": "Split a formula into cases",
+      "why": "Each row gives an output before & and a condition after it. In this example, x ≥ 0 selects 2 for zero and positive numbers. The other row selects 1 for negative numbers.",
+      "example": "\\[ f(x)=\\begin{cases}\n2 & x\\ge 0 \\\\\n1 & x<0\n\\end{cases} \\]",
+      "task": "Choose two whole-number outputs for f(x). Split the inputs at zero. Use ≥ with <, or ≤ with >, so zero belongs to exactly one row.",
+      "rule": "\\\\\\[[ \\t]*f\\(x\\)=\\\\begin\\{cases\\}\\s*[0-9]+[ \\t]*\\&[ \\t]*x\\\\ge[ \\t]*0[ \\t]*\\\\\\\\\\s*[0-9]+[ \\t]*\\&[ \\t]*x<0\\s*\\\\end\\{cases\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    },
+    {
+      "slot": 52,
+      "title": "Put words inside math",
+      "why": "The text command from amsmath keeps ordinary words upright and preserves spaces within the braces.",
+      "example": "\\[ 5\\ \\text{meters} \\]",
+      "task": "Display a number followed by a unit in words. Use a backslash and space for the gap.",
+      "rule": "\\\\\\[[ \\t]*[0-9]+\\\\[ \\t]*\\\\text\\{[^{}\\\\%\\n]+\\}[ \\t]*\\\\\\]",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 40,
+      "title": "Choose two columns",
+      "why": "The tabular environment makes a grid. Its second group describes the columns. The letter l aligns text left and r aligns numbers right. An ampersand separates cells.",
+      "example": "\\begin{tabular}{lr}\nFruit & Count\n\\end{tabular}",
+      "task": "Make a two-column grid with your own header words. Keep the left and right alignment.",
+      "rule": "\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{tabular\\}",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Add a row",
+      "why": "Two backslashes end the header. The next row starts in the first column. Each row needs the same number of cells.",
+      "example": "Fruit & Count \\\\\nPear & 8",
+      "task": "Rewrite the inside of the grid to include one row with a name and a number.",
+      "rule": "\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{tabular\\}",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Separate the header",
+      "why": "At a row boundary the hline command draws a horizontal rule. Put it immediately after the two backslashes.",
+      "example": "Fruit & Count \\\\ \\hline",
+      "task": "Add the horizontal rule underneath your headings.",
+      "rule": "\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\[ \\t]*\\\\hline\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{tabular\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 8,
+      "title": "Load graphics tools",
+      "why": "The graphicx package gives you commands for importing or resizing images. We will resize a shape made entirely in LaTeX.",
+      "example": "\\usepackage{graphicx}",
+      "task": "Add the graphics package above the document opening.",
+      "rule": "\\\\usepackage\\{graphicx\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Make a figure",
+      "why": "The figure environment lets LaTeX place a picture where it fits. Inside it, rule draws a rectangle. The first group gives its width and the second its height in centimeters.",
+      "example": "\\begin{figure}\n\\rule{3cm}{1cm}\n\\end{figure}",
+      "task": "Create a figure containing a rectangle 1 cm high. Choose a width from 1 to 5 cm.",
+      "rule": "\\\\begin\\{figure\\}\\s*\\\\rule\\{[1-5]cm\\}\\{1cm\\}\\s*\\\\end\\{figure\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Center the picture",
+      "why": "Put centering on a line before the rectangle. It centers the material in the rest of the figure.",
+      "example": "\\centering",
+      "task": "Insert the centering command above your rule.",
+      "rule": "\\\\begin\\{figure\\}\\s*\\\\centering\\s*\\\\rule\\{[0-9]+cm\\}\\{1cm\\}\\s*\\\\end\\{figure\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Scale to the page",
+      "why": "The resizebox inputs are width, height and object. Half the available line width is .5 times linewidth. The exclamation mark keeps proportions automatically.",
+      "example": "\\resizebox{.5\\linewidth}{!}{Hello}",
+      "task": "Wrap your rule in resizebox to make it half the line width.",
+      "rule": "\\\\begin\\{figure\\}\\s*\\\\centering\\s*\\\\resizebox\\{\\.5\\\\linewidth\\}\\{!\\}\\{\\\\rule\\{[0-9]+cm\\}\\{1cm\\}\\}\\s*\\\\end\\{figure\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "Add a caption",
+      "why": "Inside the figure, caption assigns a number and prints a description. Put it below the object before the closing line.",
+      "example": "\\caption{A scale sample}",
+      "task": "Write your own caption beneath the rectangle.",
+      "rule": "\\\\begin\\{figure\\}\\s*\\\\centering\\s*\\\\resizebox\\{\\.5\\\\linewidth\\}\\{!\\}\\{\\\\rule\\{[0-9]+cm\\}\\{1cm\\}\\}\\s*\\\\caption\\{[^{}\\\\%\\n]+\\}\\s*\\\\end\\{figure\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 60,
+      "title": "Number an equation",
+      "why": "The equation environment provides math mode and assigns a number that we can refer to later. No display brackets are needed.",
+      "example": "\\begin{equation}\na=b+c\n\\end{equation}",
+      "task": "Write a numbered equation with a simple equality.",
+      "rule": "\\\\begin\\{equation\\}\\s*[^{}\\\\%\\n]+=[^{}\\\\%\\n]+\\s*\\\\end\\{equation\\}",
+      "starter": ""
+    },
+    {
+      "slot": 60,
+      "title": "Save the number",
+      "why": "Inside the numbered equation, label stores its number under a private key. Use eq:main for the next two steps.",
+      "example": "\\label{eq:main}",
+      "task": "Insert the label just before the equation ends.",
+      "rule": "\\\\begin\\{equation\\}\\s*[^{}\\\\%\\n]+=[^{}\\\\%\\n]+\\s*\\\\label\\{eq:main\\}\\s*\\\\end\\{equation\\}",
+      "starter": ""
+    },
+    {
+      "slot": 61,
+      "title": "Refer to the number",
+      "why": "The ref command looks up the saved key. The tilde makes a space that keeps a word and its number together.",
+      "example": "Equation~\\ref{eq:main}",
+      "task": "Use the same key to print your equation number in prose.",
+      "rule": "Equation\\~\\\\ref\\{eq:main\\}",
+      "starter": ""
+    },
+    {
+      "slot": 62,
+      "title": "Find its page",
+      "why": "The pageref command looks up the page where the label appears. The key stays the same.",
+      "example": "on page~\\pageref{eq:main}.",
+      "task": "Complete the sentence with a page reference.",
+      "rule": "on[ \\t]*page\\~\\\\pageref\\{eq:main\\}\\.",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 0,
+      "title": "Set the base size",
+      "why": "Options go in square brackets before the layout name. The unit pt means points. This setting affects the size of ordinary text throughout the article.",
+      "example": "\\documentclass[12pt]{article}",
+      "task": "Change the existing layout line to a 12-point article.",
+      "rule": "\\\\documentclass\\[12pt\\]\\{article\\}",
+      "starter": ""
+    },
+    {
+      "slot": 0,
+      "title": "Set the paper size",
+      "why": "Separate options with a comma inside the same brackets. Letter paper is a common North American sheet size.",
+      "example": "\\documentclass[12pt,letterpaper]{article}",
+      "task": "Add letterpaper to the same options list.",
+      "rule": "\\\\documentclass\\[12pt,letterpaper\\]\\{article\\}",
+      "starter": ""
+    },
+    {
+      "slot": 7,
+      "title": "Choose margins",
+      "why": "Geometry controls blank space at the edges. Its margin option applies to all four sides. The unit in stands for inches.",
+      "example": "\\usepackage[margin=1in]{geometry}",
+      "task": "Set one-inch margins in the preamble.",
+      "rule": "\\\\usepackage\\[margin=1in\\]\\{geometry\\}",
+      "starter": ""
+    },
+    {
+      "slot": 8,
+      "title": "Enable color",
+      "why": "The package xcolor supplies the command for making words appear in color. Load it once in the setup area.",
+      "example": "\\usepackage{xcolor}",
+      "task": "Add the package to your setup.",
+      "rule": "\\\\usepackage\\{xcolor\\}",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Color a word",
+      "why": "The first group in textcolor names a color. The second holds the words that take on that color.",
+      "example": "\\textcolor{blue}{Ocean}",
+      "task": "Choose a word to print in blue.",
+      "rule": "\\\\textcolor\\{blue\\}\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 11,
+      "title": "Define a shortcut",
+      "why": "The first group in newcommand contains a command name you invent. The second contains its replacement. A definition belongs in the preamble.",
+      "example": "\\newcommand{\\club}{Chess Club}",
+      "task": "Define the shortcut club with your own club name.",
+      "rule": "\\\\newcommand\\{\\\\club\\}\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Use the shortcut",
+      "why": "When you type your new command in the body, LaTeX prints the replacement you defined. The definition itself stays hidden.",
+      "example": "\\club",
+      "task": "Print your club name using the command.",
+      "rule": "\\\\club",
+      "starter": ""
+    },
+    {
+      "slot": 12,
+      "title": "Give a command one input",
+      "why": "The optional [1] says the command takes one argument. In the replacement, #1 marks the spot where that input will go.",
+      "example": "\\newcommand{\\greet}[1]{Hello, #1}",
+      "task": "Define greet with one input. Keep the placeholder in the greeting.",
+      "rule": "\\\\newcommand\\{\\\\greet\\}\\[1\\]\\{Hello,[ \\t]*\\#1\\}",
+      "starter": ""
+    },
+    {
+      "slot": 42,
+      "title": "Pass in a name",
+      "why": "To call a one-input command, put its input inside braces. The same definition can now greet different people.",
+      "example": "\\greet{Kai}",
+      "task": "Use your greeting command with a name of your choice.",
+      "rule": "\\\\greet\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 9,
+      "title": "Prepare a proof",
+      "why": "The amsthm package supplies a proof environment and controls the styling of formal statements.",
+      "example": "\\usepackage{amsthm}",
+      "task": "Load the proof package.",
+      "rule": "\\\\usepackage\\{amsthm\\}",
+      "starter": ""
+    },
+    {
+      "slot": 13,
+      "title": "Name a statement type",
+      "why": "The newtheorem command defines a numbered environment. Its first input is the name you type. The second is the heading readers see.",
+      "example": "\\newtheorem{claim}{Claim}",
+      "task": "Define an environment named claim with the heading Claim.",
+      "rule": "\\\\newtheorem\\{claim\\}\\{Claim\\}",
+      "starter": ""
+    },
+    {
+      "slot": 50,
+      "title": "State a claim",
+      "why": "Use the private name you just defined in both boundaries. The heading and number appear automatically.",
+      "example": "\\begin{claim}\nZero is even.\n\\end{claim}",
+      "task": "Write one short, true claim in ordinary words inside the new environment.",
+      "rule": "\\\\begin\\{claim\\}\\s*[^{}\\\\%\\n]+\\s*\\\\end\\{claim\\}",
+      "starter": ""
+    },
+    {
+      "slot": 51,
+      "title": "Explain your reasoning",
+      "why": "The proof environment adds its own heading and a square at the end. Supply the reasoning in between. The checker can verify the structure only.",
+      "example": "\\begin{proof}\nZero is twice zero.\n\\end{proof}",
+      "task": "Explain your claim in a plain sentence inside a proof.",
+      "rule": "\\\\begin\\{proof\\}\\s*[^{}\\\\%\\n]+\\s*\\\\end\\{proof\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 9,
+      "title": "Enable links",
+      "why": "Hyperref adds clickable links to the PDF. Load it in the preamble near the end of your package list.",
+      "example": "\\usepackage{hyperref}",
+      "task": "Add the package that enables links.",
+      "rule": "\\\\usepackage\\{hyperref\\}",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Label a link",
+      "why": "The href command takes the website address first. Its second group is the text that appears on the page.",
+      "example": "\\href{https://www.learnlatex.org/en/}{Course}",
+      "task": "Link to the same course and choose your own visible words.",
+      "rule": "\\\\href\\{https://www\\.learnlatex\\.org/en/\\}\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Print a web address",
+      "why": "The url command displays the address itself. Only one group is needed.",
+      "example": "\\url{https://www.latex-project.org/}",
+      "task": "Show the LaTeX Project address as a visible URL.",
+      "rule": "\\\\url\\{https://www\\.latex\\-project\\.org/\\}",
+      "starter": ""
+    },
+    {
+      "slot": 42,
+      "title": "Add a footnote",
+      "why": "Footnote places a small raised number at this spot and moves your note to the bottom of the page. Open Page view to see both.",
+      "example": "\\footnote{Read the introduction.}",
+      "task": "Write a note to go below the text.",
+      "rule": "\\\\footnote\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 90,
+      "title": "List one source",
+      "why": "Thebibliography holds a source list. The 9 reserves room for a one-digit label. A bibitem starts one entry with a private key followed by the source details.",
+      "example": "\\begin{thebibliography}{9}\n\\bibitem{guide} Learn LaTeX.\n\\end{thebibliography}",
+      "task": "Make a one-source list for Learn LaTeX. Keep the key guide.",
+      "rule": "\\\\begin\\{thebibliography\\}\\{9\\}\\s*\\\\bibitem\\{guide\\}[ \\t]*Learn[ \\t]*LaTeX\\.\\s*\\\\end\\{thebibliography\\}",
+      "starter": ""
+    },
+    {
+      "slot": 45,
+      "title": "Cite the source",
+      "why": "The cite command uses the key to find the source number. The citation belongs in the paragraph before the bibliography.",
+      "example": "See \\cite{guide}.",
+      "task": "Add a short citation sentence with the same key.",
+      "rule": "See[ \\t]*\\\\cite\\{guide\\}\\.",
+      "starter": ""
+    },
+    {
+      "slot": 90,
+      "title": "Style the entry",
+      "why": "Emphasize the source title inside the entry. Leave the key alone so the citation still points to the same source.",
+      "example": "\\bibitem{guide} \\emph{Learn LaTeX}.",
+      "task": "Wrap the source title in the emphasis command.",
+      "rule": "\\\\begin\\{thebibliography\\}\\{9\\}\\s*\\\\bibitem\\{guide\\}[ \\t]*\\\\emph\\{Learn[ \\t]*LaTeX\\}\\.\\s*\\\\end\\{thebibliography\\}",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Repair a spelling mistake",
+      "why": "An undefined control sequence means LaTeX does not recognize a command. Compare the command letters first. The name for bold is textbf.",
+      "example": "\\textbf{Ice}",
+      "task": "Repair the misspelled command in the example below. Keep the original word.",
+      "rule": "\\\\textbf\\{Rain\\}",
+      "starter": "\\texbf{Rain}"
+    },
+    {
+      "slot": 51,
+      "title": "Repair missing math markers",
+      "why": "A caret needs math mode. Surround the expression with inline math delimiters. Leave the surrounding words outside.",
+      "example": "The side is \\(s^2\\).",
+      "task": "Fix the math markers around the existing power.",
+      "rule": "Area[ \\t]*is[ \\t]*\\\\\\(x\\^2\\\\\\)\\.",
+      "starter": "Area is x^2."
+    },
+    {
+      "slot": 52,
+      "title": "Repair a mismatched ending",
+      "why": "If the closing name differs from the opening name, LaTeX cannot tell which region is finished. Match the end to the opening.",
+      "example": "\\begin{center}\nRain\n\\end{center}",
+      "task": "Repair the closing name in the shown centered block.",
+      "rule": "\\\\begin\\{center\\}\\s*Notes\\s*\\\\end\\{center\\}",
+      "starter": "\\begin{center}\nNotes\n\\end{itemize}"
+    }
+  ],
+  [
+    {
+      "slot": 10,
+      "title": "Start your report",
+      "why": "Today’s three modules make one complete report. Choose a topic that you can explain using measurements. The title is stored in the preamble.",
+      "example": "\\title{Comparing journeys}",
+      "task": "Give your report a descriptive title.",
+      "rule": "\\\\title\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 11,
+      "title": "Sign the article",
+      "why": "The author declaration holds your name until the title is printed. A pen name works too.",
+      "example": "\\author{Alex Lake}",
+      "task": "Add the name you want on the page.",
+      "rule": "\\\\author\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 25,
+      "title": "Print your heading",
+      "why": "The title command stores information, and maketitle prints the block inside the document.",
+      "example": "\\maketitle",
+      "task": "Insert the command to display the title.",
+      "rule": "\\\\maketitle",
+      "starter": ""
+    },
+    {
+      "slot": 40,
+      "title": "Introduce the topic",
+      "why": "Use a numbered section to name the subject you plan to measure. This gives later measurements some context.",
+      "example": "\\section{Travel time}",
+      "task": "Create your first section heading.",
+      "rule": "\\\\section\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 41,
+      "title": "Write the question",
+      "why": "An ordinary sentence can name what you want to find out. Choose something that you can illustrate with two measurements.",
+      "example": "Which trip took longer?",
+      "task": "Write one question in plain words ending with a question mark.",
+      "rule": "[^{}\\\\%\\n]+\\?",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 50,
+      "title": "Connect two quantities",
+      "why": "A numbered equation gives readers a formula to follow. Keep both sides in math mode by writing them inside equation.",
+      "example": "\\begin{equation}\nd=vt\n\\end{equation}",
+      "task": "Write a simple equation for your topic using letters, numbers and an equals sign.",
+      "rule": "\\\\begin\\{equation\\}\\s*[^{}\\\\%\\n]+=[^{}\\\\%\\n]+\\s*\\\\end\\{equation\\}",
+      "starter": ""
+    },
+    {
+      "slot": 55,
+      "title": "Record a measurement",
+      "why": "A grid needs headings to explain its values. Use one text column and one number column. Put the units in your heading.",
+      "example": "\\begin{tabular}{lr}\nRoute & Time (min) \\\\\nNorth & 8\n\\end{tabular}",
+      "task": "Write a two-column grid with headings and one data row.",
+      "rule": "\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{tabular\\}",
+      "starter": ""
+    },
+    {
+      "slot": 55,
+      "title": "Add a comparison",
+      "why": "Another row gives you something to compare. Place a double backslash at the end of your previous data row.",
+      "example": "North & 8 \\\\\nSouth & 6",
+      "task": "Add a second measurement to the grid.",
+      "rule": "\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{tabular\\}",
+      "starter": ""
+    },
+    {
+      "slot": 55,
+      "title": "Give the table a number",
+      "why": "The outer table environment keeps a caption and grid together. The caption creates a number, then label remembers it. Keep your whole grid inside the outer pair.",
+      "example": "\\begin{table}\n\\caption{Journeys}\\label{tab:data}\n… \n\\end{table}",
+      "task": "Wrap the existing grid as shown. Replace the dots with your grid. Use your own caption and keep tab:data.",
+      "rule": "\\\\begin\\{table\\}\\s*\\\\caption\\{[^{}\\\\%\\n]+\\}\\\\label\\{tab:data\\}\\s*\\\\begin\\{tabular\\}\\{lr\\}\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[^{}\\\\%\\n]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+[ \\t]*\\\\\\\\\\s*[^{}\\\\%\\n]+[ \\t]*\\&[ \\t]*[0-9]+\\s*\\\\end\\{tabular\\}\\s*\\\\end\\{table\\}",
+      "starter": ""
+    },
+    {
+      "slot": 60,
+      "title": "Explain a result",
+      "why": "Use ref for the number. Follow it with a specific observation supported by your own two values.",
+      "example": "Table~\\ref{tab:data} shows a shorter trip.",
+      "task": "Write a sentence starting with the table reference.",
+      "rule": "Table\\~\\\\ref\\{tab:data\\}[ \\t]*[^{}\\\\%\\n]+",
+      "starter": ""
+    }
+  ],
+  [
+    {
+      "slot": 30,
+      "title": "Summarize the report",
+      "why": "An abstract summarizes the question and result. It goes near the beginning, after the title. Writing it last helps you describe what you found.",
+      "example": "\\begin{abstract}\nWe compared two routes.\n\\end{abstract}",
+      "task": "Add a brief summary of your own result above the first section.",
+      "rule": "\\\\begin\\{abstract\\}\\s*[^{}\\\\%\\n]+\\s*\\\\end\\{abstract\\}",
+      "starter": ""
+    },
+    {
+      "slot": 65,
+      "title": "Give the conclusion a heading",
+      "why": "A second section separates your interpretation from the measurements. The numbering follows automatically.",
+      "example": "\\section{Discussion}",
+      "task": "Add a final section heading.",
+      "rule": "\\\\section\\{[^{}\\\\%\\n]+\\}",
+      "starter": ""
+    },
+    {
+      "slot": 90,
+      "title": "Credit a source",
+      "why": "A bibliography entry identifies a source you consulted. Use plain text for the author and title. The key will let you cite it in the conclusion.",
+      "example": "\\begin{thebibliography}{9}\n\\bibitem{source} A. Lee, City Maps.\n\\end{thebibliography}",
+      "task": "List a source you actually read. Use the key source with your own details.",
+      "rule": "\\\\begin\\{thebibliography\\}\\{9\\}\\s*\\\\bibitem\\{source\\}[ \\t]*[^{}\\\\%\\n]+\\s*\\\\end\\{thebibliography\\}",
+      "starter": ""
+    },
+    {
+      "slot": 70,
+      "title": "Finish with a citation",
+      "why": "Place the citation near the idea you took from that source. Check the meaning and numbers yourself, then use Export to save your article.",
+      "example": "The routes follow the map \\cite{source}.",
+      "task": "Write a final sentence ending with a citation and period.",
+      "rule": "[^{}\\\\%\\n]+[ \\t]*\\\\cite\\{source\\}\\.",
+      "starter": ""
+    }
+  ]
+]

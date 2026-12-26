@@ -1,0 +1,1379 @@
+[
+  [
+    {
+      "name": "Words go on the page",
+      "why": "LaTeX turns what you type into a finished page called a PDF. Let’s start with ordinary words. Inkstone has already set up the page for you.",
+      "example": "Hello, Mia!",
+      "effect": "The reader sees “Hello, Mia!” Ordinary words print as you type them.",
+      "prompt": "Change the greeting so it says hello to Jo. Type only the name in the gap.",
+      "left": "Hello, ",
+      "right": "!",
+      "answers": [
+        "Jo"
+      ],
+      "hint": "The greeting and punctuation are already there. Only the name changes."
+    },
+    {
+      "name": "A backslash starts an instruction",
+      "why": "Sometimes you want LaTeX to do something. A backslash tells it that the letters immediately after it name an instruction, called a command.",
+      "example": "It is \\today.",
+      "effect": "The reader sees today’s date in place of the command. The backslash is the key just above Return on many Mac keyboards.",
+      "prompt": "Which single character tells LaTeX to treat today as a command?",
+      "left": "Date: ",
+      "right": "today",
+      "answers": [
+        "\\"
+      ],
+      "hint": "Look at the character just before the t. It leans to the left at the top."
+    },
+    {
+      "name": "Braces hold the input",
+      "why": "A command sometimes needs to know which words to change. A pair of curly braces marks where those words start and stop. Here textbf means “print in bold.”",
+      "example": "\\textbf{Red} kite",
+      "effect": "Only Red turns bold. The braces and command stay off the page. Use Shift with the square bracket keys to type braces.",
+      "prompt": "Supply the missing closing character so only Blue is bold.",
+      "left": "\\textbf{Blue",
+      "right": " sky",
+      "answers": [
+        "}"
+      ],
+      "hint": "The opening curly brace needs a matching partner facing the other way."
+    },
+    {
+      "name": "Choose a page layout",
+      "why": "The first line of a LaTeX file tells it what kind of document you are making. The command documentclass chooses a layout. The word inside the braces names the layout.",
+      "example": "\\documentclass{book}",
+      "effect": "This selects a book layout. For a short paper, the layout name is article. This line sets up the page and prints no words.",
+      "prompt": "Choose the layout for a short paper. Enter just its name.",
+      "left": "\\documentclass{",
+      "right": "}",
+      "answers": [
+        "article"
+      ],
+      "hint": "The layout name for a short paper is a seven-letter word."
+    },
+    {
+      "name": "Where the page starts",
+      "why": "After the setup, LaTeX needs a signal that the printable part is starting. The command begin opens a region. Its name here is document.",
+      "example": "\\begin{document}\nA quiet morning.",
+      "effect": "A quiet morning. is the first sentence the reader sees. The opening line itself stays invisible.",
+      "prompt": "Complete the command that starts the printable part. Type just the command name.",
+      "left": "\\",
+      "right": "{document}\nMy first note.",
+      "answers": [
+        "begin"
+      ],
+      "hint": "Find the word between the backslash and the opening brace in the example."
+    },
+    {
+      "name": "Where the page ends",
+      "why": "Every region you begin needs an end. Keep the name in braces the same so LaTeX knows which region to close.",
+      "example": "A quiet evening.\n\\end{document}",
+      "effect": "The sentence prints. The next line tells LaTeX the document is finished.",
+      "prompt": "Complete the closing command below the last sentence.",
+      "left": "That is all.\n\\",
+      "right": "{document}",
+      "answers": [
+        "end"
+      ],
+      "hint": "Use the three-letter word that means finish."
+    },
+    {
+      "name": "A note only you see",
+      "why": "A percent sign starts a private note called a comment. LaTeX ignores everything from that sign to the end of that line.",
+      "example": "Rain % pack an umbrella",
+      "effect": "The reader sees Rain. The reminder stays in your file.",
+      "prompt": "Hide the reminder after Snow. Add one character.",
+      "left": "Snow ",
+      "right": " bring boots",
+      "answers": [
+        "%"
+      ],
+      "hint": "Look immediately before the hidden words in the example."
+    }
+  ],
+  [
+    {
+      "name": "Separate paragraphs",
+      "why": "One press of Return usually acts like a space in LaTeX. Leave one completely empty line between two thoughts to start a new paragraph.",
+      "example": "It rained.\n\nWe stayed home.",
+      "effect": "The second sentence starts a new paragraph. The empty line in the file tells LaTeX where to break.",
+      "prompt": "How many completely empty lines do you need between two paragraphs?",
+      "left": "Empty lines: ",
+      "right": "",
+      "answers": [
+        "1",
+        "one"
+      ],
+      "hint": "Two presses of Return create one empty line between the sentences."
+    },
+    {
+      "name": "Print a percent sign",
+      "why": "You just saw that % hides a note. To print the symbol itself, put a backslash immediately before it. This is called escaping the symbol.",
+      "example": "Save 20\\% today.",
+      "effect": "The reader sees “Save 20% today.” The rest of the line stays visible.",
+      "prompt": "Add one character so the percent sign prints.",
+      "left": "Battery: 80",
+      "right": "%",
+      "answers": [
+        "\\"
+      ],
+      "hint": "Use the same prefix that starts a command."
+    },
+    {
+      "name": "Print a dollar sign",
+      "why": "A dollar sign normally switches LaTeX into math. A backslash in front tells LaTeX you mean the price symbol.",
+      "example": "Tea costs \\$3.",
+      "effect": "The page says “Tea costs $3.” The backslash belongs before the symbol.",
+      "prompt": "Fill the gap with the two characters that print a dollar sign.",
+      "left": "Fare: ",
+      "right": "8",
+      "answers": [
+        "\\$"
+      ],
+      "hint": "Type the escape character first and the currency symbol second."
+    },
+    {
+      "name": "Other special symbols",
+      "why": "Use the same escape when an ampersand should appear as ordinary text. Without the backslash, LaTeX treats it as a column separator.",
+      "example": "Salt \\& pepper",
+      "effect": "The page says “Salt & pepper”.",
+      "prompt": "Print an ampersand between the names.",
+      "left": "Sam ",
+      "right": " Lee",
+      "answers": [
+        "\\&"
+      ],
+      "hint": "Put a backslash before the ampersand."
+    }
+  ],
+  [
+    {
+      "name": "Make a word bold",
+      "why": "The command textbf changes the weight of the letters inside its braces. The bf stands for boldface.",
+      "example": "A \\textbf{big} day",
+      "effect": "The word big has thicker letters. The words on either side keep their usual weight.",
+      "prompt": "Supply the command name to make only hot bold.",
+      "left": "A \\",
+      "right": "{hot} drink",
+      "answers": [
+        "textbf"
+      ],
+      "hint": "Read the letters after the backslash in the example, including bf."
+    },
+    {
+      "name": "Stress a word",
+      "why": "The command emph means emphasis. In an ordinary sentence it usually makes the word slant, like italics.",
+      "example": "I \\emph{did} ask.",
+      "effect": "The stress falls on did. The period stays in normal type.",
+      "prompt": "Emphasize only the word really.",
+      "left": "I \\",
+      "right": "{really} tried.",
+      "answers": [
+        "emph"
+      ],
+      "hint": "Use the first four letters of emphasis."
+    },
+    {
+      "name": "Put one style inside another",
+      "why": "An inner command changes part of a larger phrase. Its closing brace stops the inner style first. The outer style continues to its own closing brace.",
+      "example": "\\textbf{My \\emph{red} bag}",
+      "effect": "All three words are bold. Only red is also italic.",
+      "prompt": "Close the inner style just after cold, keeping tea bold.",
+      "left": "\\textbf{My \\emph{cold",
+      "right": " tea}",
+      "answers": [
+        "}"
+      ],
+      "hint": "Close the inner pair of braces before the space."
+    },
+    {
+      "name": "Show a filename",
+      "why": "The command texttt gives each letter the same width. This makes filenames stand out. The last two letters stand for typewriter.",
+      "example": "Open \\texttt{notes.tex}.",
+      "effect": "The filename uses a typewriter face. The period outside the braces stays ordinary.",
+      "prompt": "Style the filename in typewriter text.",
+      "left": "Save \\",
+      "right": "{draft.tex}.",
+      "answers": [
+        "texttt"
+      ],
+      "hint": "Combine text with two more t letters."
+    }
+  ],
+  [
+    {
+      "name": "Store a title",
+      "why": "The space above the line that begins your document is called the preamble. It holds setup instructions. Put the title command there to save the name of your paper.",
+      "example": "\\title{Winter walks}",
+      "effect": "LaTeX remembers “Winter walks”. The title stays off the page until you tell LaTeX to print it.",
+      "prompt": "Store the title Moonlight. Only fill the braces.",
+      "left": "\\title{",
+      "right": "}",
+      "answers": [
+        "Moonlight"
+      ],
+      "hint": "Enter the words you want the title to contain."
+    },
+    {
+      "name": "Name the writer",
+      "why": "The author command stores the writer’s name in the same setup area. Its braces hold the name.",
+      "example": "\\author{Ari Chen}",
+      "effect": "When the title is printed, Ari Chen will appear underneath it.",
+      "prompt": "Which command name stores a pen name?",
+      "left": "\\",
+      "right": "{River Moss}",
+      "answers": [
+        "author"
+      ],
+      "hint": "Use the word for a person who writes a book."
+    },
+    {
+      "name": "Choose a date",
+      "why": "The date command in the preamble controls the date under the author. It takes the exact text to print. Empty braces hide the date.",
+      "example": "\\date{April 5}",
+      "effect": "The title area will show April 5 even if the file is opened later.",
+      "prompt": "Set the printed date to May 8.",
+      "left": "\\date{",
+      "right": "}",
+      "answers": [
+        "May 8"
+      ],
+      "hint": "Type the month and day as ordinary text."
+    },
+    {
+      "name": "Print the title",
+      "why": "You have stored information. Now put maketitle inside the printable body, just after it begins. This command uses the information you already saved.",
+      "example": "\\begin{document}\n\\maketitle",
+      "effect": "The title, name and date appear together. This command needs no braces because the information is already stored.",
+      "prompt": "Fill in the command name that prints the stored details.",
+      "left": "\\begin{document}\n\\",
+      "right": "",
+      "answers": [
+        "maketitle"
+      ],
+      "hint": "Combine make and title into one lowercase word."
+    }
+  ],
+  [
+    {
+      "name": "A main heading",
+      "why": "The section command names a major part of your paper. LaTeX supplies the number for you.",
+      "example": "\\section{Weather}",
+      "effect": "If it is the first section, the page shows “1 Weather” as a heading.",
+      "prompt": "Make a numbered heading called Methods.",
+      "left": "\\",
+      "right": "{Methods}",
+      "answers": [
+        "section"
+      ],
+      "hint": "Use the command for a main part of the paper."
+    },
+    {
+      "name": "A smaller heading",
+      "why": "A subsection belongs to the most recent section. Its two-part number tells you which larger section it belongs to.",
+      "example": "\\subsection{Wind}",
+      "effect": "Under section 1, the first smaller heading is “1.1 Wind”.",
+      "prompt": "Give Rain a smaller heading inside Weather.",
+      "left": "\\",
+      "right": "{Rain}",
+      "answers": [
+        "subsection"
+      ],
+      "hint": "Put sub before the name of the main heading command."
+    },
+    {
+      "name": "Leave a heading unnumbered",
+      "why": "A star immediately after section turns off numbering for that heading. It also leaves it out of the usual contents list.",
+      "example": "\\section*{Thanks}",
+      "effect": "The heading reads “Thanks” with no number.",
+      "prompt": "Add one character to remove the number.",
+      "left": "\\section",
+      "right": "{Credits}",
+      "answers": [
+        "*"
+      ],
+      "hint": "The star goes before the opening brace."
+    },
+    {
+      "name": "Collect the headings",
+      "why": "The tableofcontents command builds a list from numbered headings. Put it inside the document before the first section.",
+      "example": "\\tableofcontents",
+      "effect": "The headings and page numbers appear together. Inkstone runs LaTeX twice so the list can use the collected numbers.",
+      "prompt": "Which command builds the list automatically?",
+      "left": "\\",
+      "right": "",
+      "answers": [
+        "tableofcontents"
+      ],
+      "hint": "Write table of contents as one word."
+    }
+  ],
+  [
+    {
+      "name": "A list has boundaries",
+      "why": "A named region between begin and end is called an environment. The name itemize tells LaTeX to put a bullet beside each entry.",
+      "example": "\\begin{itemize}\n  …\n\\end{itemize}",
+      "effect": "The dots stand for the entries. The two matching names say where bullet formatting starts and stops.",
+      "prompt": "Finish the bottom boundary of the bullet list.",
+      "left": "\\begin{itemize}\n  …\n\\end{",
+      "right": "}",
+      "answers": [
+        "itemize"
+      ],
+      "hint": "Use exactly the name on the opening line."
+    },
+    {
+      "name": "Start one entry",
+      "why": "Inside a list, item starts a new entry. Type a space and the words of that entry. No braces are needed.",
+      "example": "\\item Apples\n\\item Pears",
+      "effect": "You see two separate entries. A line break alone would leave them in one entry.",
+      "prompt": "Start another entry for tea.",
+      "left": "\\",
+      "right": " Tea",
+      "answers": [
+        "item"
+      ],
+      "hint": "Look for the repeated word after each backslash."
+    },
+    {
+      "name": "Number the entries",
+      "why": "Change the environment name to enumerate when order matters. Keep the item command the same.",
+      "example": "\\begin{enumerate}\n\\item Wash\n\\end{enumerate}",
+      "effect": "Wash appears beside the number 1. LaTeX counts the entries.",
+      "prompt": "Complete the opening for a numbered list.",
+      "left": "\\begin{",
+      "right": "}\n\\item Mix\n\\end{enumerate}",
+      "answers": [
+        "enumerate"
+      ],
+      "hint": "Look at the matching name at the bottom."
+    },
+    {
+      "name": "A list inside an entry",
+      "why": "To put supplies under one step, open a second list immediately after that step. Finish the inside list before returning to the outside list.",
+      "example": "\\item Pack\n  \\begin{itemize}\n  \\item Socks\n  \\end{itemize}\n\\item Leave",
+      "effect": "Socks sits under Pack. Leave is back at the original level. The indentation helps you read the file.",
+      "prompt": "Which list do you close first, inner or outer?",
+      "left": "Close the ",
+      "right": " list first.",
+      "answers": [
+        "inner"
+      ],
+      "hint": "Work from the most recently opened list outward."
+    }
+  ],
+  [
+    {
+      "name": "Math inside a sentence",
+      "why": "LaTeX treats words and math differently. A backslash and opening parenthesis start inline math. A backslash and closing parenthesis switch back to words.",
+      "example": "The side is \\(s\\) long.",
+      "effect": "The s looks like a mathematical variable and stays on the same line as the sentence.",
+      "prompt": "Close the math around r. Type both closing characters.",
+      "left": "The radius is \\(r",
+      "right": " today.",
+      "answers": [
+        "\\)"
+      ],
+      "hint": "Use the opening pair again with the parenthesis facing the other way."
+    },
+    {
+      "name": "A formula on its own line",
+      "why": "Use square brackets after the backslashes to center an equation on a separate line. This is called display math.",
+      "example": "\\[ a+b=c \\]",
+      "effect": "The formula sits in the middle of its own line. No brackets print.",
+      "prompt": "Start a displayed formula. Type the two opening characters.",
+      "left": "",
+      "right": " x=y \\]",
+      "answers": [
+        "\\["
+      ],
+      "hint": "Use a backslash followed by an opening square bracket."
+    },
+    {
+      "name": "Raise a power",
+      "why": "In math, a caret raises the next character. On a US keyboard, Shift and 6 make a caret.",
+      "example": "s^2",
+      "effect": "You see s². Only the 2 moves upward.",
+      "prompt": "Square r by adding one symbol.",
+      "left": "r",
+      "right": "2",
+      "answers": [
+        "^"
+      ],
+      "hint": "The symbol looks like a small roof."
+    },
+    {
+      "name": "A Greek letter",
+      "why": "In math, a backslash followed by the name of a Greek letter prints its symbol. A space after the name stops LaTeX from reading more letters as part of it.",
+      "example": "\\pi d",
+      "effect": "You see π followed by d. The space stops d becoming part of the command name.",
+      "prompt": "Type the command for π before t. Include the backslash.",
+      "left": "",
+      "right": " t",
+      "answers": [
+        "\\pi"
+      ],
+      "hint": "Use the lowercase name pi after a backslash."
+    }
+  ],
+  [
+    {
+      "name": "Lower an index",
+      "why": "In math, an underscore lowers the next character. A lowered label is called a subscript.",
+      "example": "a_1",
+      "effect": "You see a₁. The digit identifies one member of a sequence.",
+      "prompt": "Add the symbol that lowers the 3.",
+      "left": "b",
+      "right": "3",
+      "answers": [
+        "_"
+      ],
+      "hint": "Use Shift and the minus key."
+    },
+    {
+      "name": "Keep an index together",
+      "why": "By default only one character moves. Braces tell LaTeX to treat several characters as one group.",
+      "example": "a_{12}",
+      "effect": "Both digits sit below the line. Without braces, the 2 would stay at normal height.",
+      "prompt": "Group 45 so both digits are lowered. Include the braces.",
+      "left": "p_",
+      "right": "",
+      "answers": [
+        "{45}"
+      ],
+      "hint": "Put the two digits inside one pair of curly braces."
+    },
+    {
+      "name": "Raise a whole expression",
+      "why": "Grouping works for powers too. Everything inside the braces after a caret belongs to the exponent.",
+      "example": "t^{n+1}",
+      "effect": "The plus sign and 1 rise together with n.",
+      "prompt": "Raise all of m+3. Include the braces.",
+      "left": "y^",
+      "right": "",
+      "answers": [
+        "{m+3}"
+      ],
+      "hint": "Place the braces around the entire expression."
+    },
+    {
+      "name": "Greek letter names",
+      "why": "Lowercase Greek names give lowercase letters. For instance alpha makes α. Another letter, beta, looks like β.",
+      "example": "\\alpha_2",
+      "effect": "The command makes the Greek letter. The index is applied afterward.",
+      "prompt": "Write the command for lowercase β. Include its backslash.",
+      "left": "",
+      "right": "_4",
+      "answers": [
+        "\\beta"
+      ],
+      "hint": "Use the name beta after a backslash."
+    }
+  ],
+  [
+    {
+      "name": "A fraction has two inputs",
+      "why": "In math, frac takes two groups. The first sits on top of the fraction bar. The second sits below it.",
+      "example": "\\frac{3}{8}",
+      "effect": "You see three eighths, with 3 above 8.",
+      "prompt": "Make five sevenths by filling only the bottom number.",
+      "left": "\\frac{5}{",
+      "right": "}",
+      "answers": [
+        "7"
+      ],
+      "hint": "The second group is the denominator."
+    },
+    {
+      "name": "Under a root",
+      "why": "The sqrt command draws a square root over everything inside its braces.",
+      "example": "\\sqrt{a+b}",
+      "effect": "The bar extends over the entire sum.",
+      "prompt": "Give the command name that puts a root over m+n.",
+      "left": "\\",
+      "right": "{m+n}",
+      "answers": [
+        "sqrt"
+      ],
+      "hint": "Use the short name for square root."
+    },
+    {
+      "name": "A root inside a fraction",
+      "why": "A group can hold another command. For a root on the bottom, put the complete root command in the second group of the fraction.",
+      "example": "\\frac{1}{\\sqrt{t}}",
+      "effect": "The root covers t below the fraction bar. The 1 stays above.",
+      "prompt": "Change just the quantity under the root to p+1.",
+      "left": "\\frac{7}{\\sqrt{",
+      "right": "}}",
+      "answers": [
+        "p+1"
+      ],
+      "hint": "Only the innermost braces hold the quantity under the root."
+    },
+    {
+      "name": "Parentheses that grow",
+      "why": "Use left just before the opening parenthesis and right before the closing one. LaTeX measures the contents and sizes the pair to match.",
+      "example": "\\left(\\frac{1}{2}\\right)",
+      "effect": "Both parentheses grow tall enough to cover the fraction.",
+      "prompt": "Complete the command that sizes the closing parenthesis.",
+      "left": "\\left(\\frac{2}{3}\\",
+      "right": ")",
+      "answers": [
+        "right"
+      ],
+      "hint": "Choose the side opposite left."
+    }
+  ],
+  [
+    {
+      "name": "Show a sum",
+      "why": "The sum command makes a large summation sign. The expression after it is the thing being added.",
+      "example": "\\sum x",
+      "effect": "The page shows ∑ followed by x.",
+      "prompt": "Choose the command name for a sum of terms called t.",
+      "left": "\\",
+      "right": " t",
+      "answers": [
+        "sum"
+      ],
+      "hint": "Use the ordinary three-letter word for the result of adding."
+    },
+    {
+      "name": "Limits on a sum",
+      "why": "The subscript gives the starting index. The exponent position gives the stopping index. Group a starting expression like j=1 so it stays together.",
+      "example": "\\sum_{j=1}^4 j",
+      "effect": "This means add j for j from 1 through 4. The 4 is the upper limit.",
+      "prompt": "Set the stopping index to 9.",
+      "left": "\\sum_{j=2}^",
+      "right": " j",
+      "answers": [
+        "9"
+      ],
+      "hint": "Find the position after the caret."
+    },
+    {
+      "name": "An integral sign",
+      "why": "The command int draws an integral. Just like a sum, it can have lower and upper limits.",
+      "example": "\\int_0^5",
+      "effect": "You see ∫ with 0 at the bottom and 5 at the top.",
+      "prompt": "Choose the command name that draws an integral.",
+      "left": "\\",
+      "right": "_1^4",
+      "answers": [
+        "int"
+      ],
+      "hint": "Use the first three letters of integral."
+    },
+    {
+      "name": "An upright letter",
+      "why": "Math variables usually slant. The command mathrm prints its input upright. This is a common way to distinguish the differential d from a variable.",
+      "example": "\\mathrm{d}t",
+      "effect": "The d stands straight while t still slants.",
+      "prompt": "Make only the d upright.",
+      "left": "\\",
+      "right": "{d}y",
+      "answers": [
+        "mathrm"
+      ],
+      "hint": "The command name combines math and rm."
+    },
+    {
+      "name": "A little breathing room",
+      "why": "Ordinary spaces in math are mostly ignored. A backslash followed by a comma inserts a thin space.",
+      "example": "x\\,y",
+      "effect": "A small gap separates x and y. No comma appears on the page.",
+      "prompt": "Insert a thin space between a and b.",
+      "left": "a",
+      "right": "b",
+      "answers": [
+        "\\,"
+      ],
+      "hint": "Type a backslash and then a comma."
+    }
+  ],
+  [
+    {
+      "name": "Add a package",
+      "why": "A package is a collection of extra commands. The usepackage command loads one by name in the setup area above the document. The amsmath package adds advanced equation layouts.",
+      "example": "\\usepackage{amsmath}",
+      "effect": "Nothing new prints yet. You can now use the align environment.",
+      "prompt": "Fill in the name of the package that provides align.",
+      "left": "\\usepackage{",
+      "right": "}",
+      "answers": [
+        "amsmath"
+      ],
+      "hint": "Read the text inside the braces in the example."
+    },
+    {
+      "name": "Line up equations",
+      "why": "The align environment provides math mode itself. Use it directly in the body. A star on the name removes equation numbers.",
+      "example": "\\begin{align*}\n  x=2\n\\end{align*}",
+      "effect": "You see an equation with no number. No extra display brackets are needed.",
+      "prompt": "Add one character to make the opening match the unnumbered ending.",
+      "left": "\\begin{align",
+      "right": "}\n  a=5\n\\end{align*}",
+      "answers": [
+        "*"
+      ],
+      "hint": "The star belongs inside the braces after the name."
+    },
+    {
+      "name": "Choose the alignment point",
+      "why": "Inside align, an ampersand marks a position that should line up across rows. Put it immediately before the equals sign.",
+      "example": "x+1 &= 4",
+      "effect": "The ampersand disappears. The equals sign sits at the alignment point.",
+      "prompt": "Mark the position just before the equals sign.",
+      "left": "2t ",
+      "right": "= 8",
+      "answers": [
+        "&"
+      ],
+      "hint": "Use the ampersand by itself."
+    },
+    {
+      "name": "Start another row",
+      "why": "Two backslashes together tell LaTeX that one row has ended and the next row may start. A keyboard Return alone does not do this.",
+      "example": "x+1 &= 4 \\\\\nx &= 3",
+      "effect": "The equations appear on two rows with the equals signs directly above each other.",
+      "prompt": "Add the two characters that end the first row.",
+      "left": "3t &= 6 ",
+      "right": "\nt &= 2",
+      "answers": [
+        "\\\\"
+      ],
+      "hint": "Use two copies of the character that starts a command."
+    }
+  ],
+  [
+    {
+      "name": "A matrix with parentheses",
+      "why": "A matrix is a grid of values. Inside display math, the pmatrix environment draws parentheses around the grid. It comes from amsmath.",
+      "example": "\\begin{pmatrix}\n  7\n\\end{pmatrix}",
+      "effect": "The single value is surrounded by parentheses. The p in pmatrix stands for parentheses.",
+      "prompt": "Complete the name for a matrix with parentheses.",
+      "left": "\\begin{",
+      "right": "}\n  8\n\\end{pmatrix}",
+      "answers": [
+        "pmatrix"
+      ],
+      "hint": "Match the name at the end."
+    },
+    {
+      "name": "Move to the next column",
+      "why": "In a matrix, an ampersand moves to the next cell in the same row.",
+      "example": "2 & 3",
+      "effect": "The two numbers sit beside each other in different columns.",
+      "prompt": "Separate 5 and 6 into two columns.",
+      "left": "5 ",
+      "right": " 6",
+      "answers": [
+        "&"
+      ],
+      "hint": "Use the alignment character from the last lesson."
+    },
+    {
+      "name": "Move down one row",
+      "why": "A double backslash ends a row. The next value goes in the first column of the next row.",
+      "example": "2 & 3 \\\\\n4 & 5",
+      "effect": "The 4 sits under 2. The 5 sits under 3.",
+      "prompt": "Start a new row before 6.",
+      "left": "9 & 8 ",
+      "right": "\n6 & 5",
+      "answers": [
+        "\\\\"
+      ],
+      "hint": "Use the same two-character row ending as align."
+    },
+    {
+      "name": "Different rules for different inputs",
+      "why": "The cases environment draws a large left brace. Each row gives a value before the ampersand and its condition after the ampersand.",
+      "example": "\\begin{cases}\n  3 & x>0 \\\\\n  1 & x<0\n\\end{cases}",
+      "effect": "The first row says to use 3 when x is positive. The second uses 1 when x is negative.",
+      "prompt": "Which environment groups rules under a left brace?",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "cases"
+      ],
+      "hint": "Use the plural word for different situations."
+    },
+    {
+      "name": "Write a comparison",
+      "why": "In math, ge means greater than or equal to. The equality part includes the boundary value.",
+      "example": "t\\ge 2",
+      "effect": "The page shows t ≥ 2. A value of exactly 2 is included.",
+      "prompt": "Fill in the command name for x ≥ 4.",
+      "left": "x\\",
+      "right": " 4",
+      "answers": [
+        "ge"
+      ],
+      "hint": "Take the first letters of greater and equal."
+    },
+    {
+      "name": "Words inside math",
+      "why": "Use text from amsmath for a short phrase inside a formula. It keeps words upright and preserves ordinary spaces.",
+      "example": "\\text{if } t>0",
+      "effect": "The word if has a space after it. The t is still a variable.",
+      "prompt": "Choose the command name for ordinary words inside math.",
+      "left": "\\",
+      "right": "{when } y<1",
+      "answers": [
+        "text"
+      ],
+      "hint": "Use the everyday name for written words."
+    }
+  ],
+  [
+    {
+      "name": "Choose your columns",
+      "why": "The tabular environment creates a table grid. Its second group holds one letter per column. The letters l, c and r mean left, center and right.",
+      "example": "\\begin{tabular}{lr}",
+      "effect": "The first column hugs the left edge. The second hugs the right edge.",
+      "prompt": "Choose the letter that centers the second column.",
+      "left": "\\begin{tabular}{l",
+      "right": "}",
+      "answers": [
+        "c"
+      ],
+      "hint": "Use the first letter of center."
+    },
+    {
+      "name": "Separate cells",
+      "why": "Inside tabular, each ampersand moves the next piece of text to a new column. A row with three cells needs two separators.",
+      "example": "Item & Size & Cost",
+      "effect": "Each heading occupies its own column.",
+      "prompt": "Separate the last two cells.",
+      "left": "Pen & Small ",
+      "right": " 3",
+      "answers": [
+        "&"
+      ],
+      "hint": "Use the same separator already in the row."
+    },
+    {
+      "name": "Finish a row",
+      "why": "The same double backslash used in aligned math ends a table row. The next cell goes back to column one.",
+      "example": "Tea & 2 \\\\\nMilk & 4",
+      "effect": "Milk is directly under Tea.",
+      "prompt": "End the apples row.",
+      "left": "Apples & 3 ",
+      "right": "\nPears & 2",
+      "answers": [
+        "\\\\"
+      ],
+      "hint": "A row ends with two backslashes."
+    },
+    {
+      "name": "Draw a horizontal line",
+      "why": "The hline command draws a line across the table. Place it at a row boundary so LaTeX knows which rows to separate.",
+      "example": "Name & Score \\\\ \\hline",
+      "effect": "A rule appears underneath the headings.",
+      "prompt": "Add the command name for a horizontal line.",
+      "left": "City & Rain \\\\ \\",
+      "right": "",
+      "answers": [
+        "hline"
+      ],
+      "hint": "Combine h for horizontal with line."
+    }
+  ],
+  [
+    {
+      "name": "Give a figure a home",
+      "why": "A figure environment holds an illustration and its description together. LaTeX can move the whole group to a spot where it fits. This movable group is called a float.",
+      "example": "\\begin{figure}\n  …\n\\end{figure}",
+      "effect": "Everything between those lines can move together. The dots mark the space for the picture.",
+      "prompt": "Name the environment that holds an illustration.",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "figure"
+      ],
+      "hint": "Match the word between braces in the example."
+    },
+    {
+      "name": "Center the contents",
+      "why": "Put centering inside a figure before the picture. It affects following material until the figure ends.",
+      "example": "\\centering",
+      "effect": "The illustration sits in the middle of the available width.",
+      "prompt": "Enter the command name that centers the illustration.",
+      "left": "\\",
+      "right": "",
+      "answers": [
+        "centering"
+      ],
+      "hint": "Use the word center with ing attached."
+    },
+    {
+      "name": "Draw a practice rectangle",
+      "why": "A rule is a solid rectangle. The first group sets the width. The second sets the height. Include a unit such as cm for centimeters.",
+      "example": "\\rule{3cm}{1cm}",
+      "effect": "The rectangle is three centimeters across and one centimeter tall.",
+      "prompt": "Make the height two centimeters. Include the unit.",
+      "left": "\\rule{5cm}{",
+      "right": "}",
+      "answers": [
+        "2cm"
+      ],
+      "hint": "Height is the second measurement."
+    },
+    {
+      "name": "Scale a picture",
+      "why": "Load the graphicx package for resizebox. Its three groups give width, height and the object to resize. An exclamation mark asks LaTeX to calculate a matching dimension.",
+      "example": "\\resizebox{2cm}{!}{Hello}",
+      "effect": "The word grows or shrinks to two centimeters wide while its proportions stay the same.",
+      "prompt": "Keep the proportions when setting a width of 3 cm.",
+      "left": "\\resizebox{3cm}{",
+      "right": "}{Hi}",
+      "answers": [
+        "!"
+      ],
+      "hint": "Use the punctuation mark in the second group."
+    },
+    {
+      "name": "Use a fraction of the line",
+      "why": "The command linewidth stands for the available line width. Put a decimal in front to take a fraction of that width.",
+      "example": ".3\\linewidth",
+      "effect": "This means 30 percent of the current line width.",
+      "prompt": "Choose the decimal for a quarter of the line.",
+      "left": "",
+      "right": "\\linewidth",
+      "answers": [
+        ".25",
+        "0.25"
+      ],
+      "hint": "A quarter is 25 percent."
+    },
+    {
+      "name": "Describe a figure",
+      "why": "Inside a figure, caption prints a short description and assigns the figure a number. Put it after the picture.",
+      "example": "\\caption{Wind direction}",
+      "effect": "The first caption reads “Figure 1: Wind direction”.",
+      "prompt": "Choose the command name for the description.",
+      "left": "\\",
+      "right": "{Rainfall}",
+      "answers": [
+        "caption"
+      ],
+      "hint": "Use the word for the text under a picture."
+    }
+  ],
+  [
+    {
+      "name": "Give a formula a number",
+      "why": "The equation environment displays a formula and numbers it. It already puts you in math mode.",
+      "example": "\\begin{equation}\n  F=ma\n\\end{equation}",
+      "effect": "The equation is centered with a number at the side.",
+      "prompt": "Name the environment for one numbered formula.",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "equation"
+      ],
+      "hint": "Use the singular word for a mathematical equality."
+    },
+    {
+      "name": "Attach a name",
+      "why": "A label saves the current number under a private name called a key. Put it inside a numbered equation or immediately after a caption.",
+      "example": "\\label{eq:force}",
+      "effect": "The key eq:force stays invisible. You can use it later to look up the number.",
+      "prompt": "Choose the command name that saves a number under a key.",
+      "left": "\\",
+      "right": "{eq:energy}",
+      "answers": [
+        "label"
+      ],
+      "hint": "Think of attaching a name tag."
+    },
+    {
+      "name": "Look up the number",
+      "why": "Use ref with the exact key you saved. If earlier equations move, the printed number updates automatically.",
+      "example": "See equation \\ref{eq:force}.",
+      "effect": "If the labeled equation is number 3, the reader sees “See equation 3.”",
+      "prompt": "Look up the number saved under eq:heat.",
+      "left": "See equation \\ref{",
+      "right": "}.",
+      "answers": [
+        "eq:heat"
+      ],
+      "hint": "Copy the key exactly, including punctuation."
+    },
+    {
+      "name": "Look up the page",
+      "why": "The command pageref looks up the page containing the labeled object. The key stays the same.",
+      "example": "Page \\pageref{eq:force}",
+      "effect": "This prints the page number, even if the equation number differs.",
+      "prompt": "Give the command name for a page lookup.",
+      "left": "Page \\",
+      "right": "{eq:heat}",
+      "answers": [
+        "pageref"
+      ],
+      "hint": "Add page before ref."
+    },
+    {
+      "name": "Keep words together",
+      "why": "A tilde makes a space where LaTeX cannot break the line. Use it between a word and its reference.",
+      "example": "Table~\\ref{tab:a}",
+      "effect": "Table and its number always stay together on one line.",
+      "prompt": "Insert a nonbreaking space between the word and number.",
+      "left": "Page",
+      "right": "7",
+      "answers": [
+        "~"
+      ],
+      "hint": "On a US keyboard, use Shift with the key above Tab."
+    }
+  ],
+  [
+    {
+      "name": "Set a class option",
+      "why": "Square brackets before the required braces hold optional settings. The unit pt means points, a way to measure the base size of letters.",
+      "example": "\\documentclass[11pt]{article}",
+      "effect": "The article starts with an 11-point base font.",
+      "prompt": "Set a 10-point base size. Include the unit.",
+      "left": "\\documentclass[",
+      "right": "]{article}",
+      "answers": [
+        "10pt"
+      ],
+      "hint": "Join the number to the letters pt."
+    },
+    {
+      "name": "Add another option",
+      "why": "Separate settings in the same brackets with a comma. The option letterpaper selects North American letter size.",
+      "example": "\\documentclass[11pt,letterpaper]{article}",
+      "effect": "The file uses both the font size and the paper size.",
+      "prompt": "Separate the two settings with one character.",
+      "left": "\\documentclass[10pt",
+      "right": "letterpaper]{article}",
+      "answers": [
+        ","
+      ],
+      "hint": "Use the punctuation between the options in the example."
+    },
+    {
+      "name": "Control the margins",
+      "why": "The geometry package sets the blank space around the page. The option margin gives each edge the same amount. The unit in means inches.",
+      "example": "\\usepackage[margin=2cm]{geometry}",
+      "effect": "Each edge gets two centimeters of blank space.",
+      "prompt": "Set all margins to two inches.",
+      "left": "\\usepackage[margin=",
+      "right": "]{geometry}",
+      "answers": [
+        "2in"
+      ],
+      "hint": "Follow the number with the abbreviation for inches."
+    },
+    {
+      "name": "Color a word",
+      "why": "Load xcolor in the preamble. Its textcolor command takes the color name first and the words to color second.",
+      "example": "\\textcolor{blue}{Lake}",
+      "effect": "The word Lake prints in blue. The color name stays invisible.",
+      "prompt": "Make Leaf green.",
+      "left": "\\textcolor{",
+      "right": "}{Leaf}",
+      "answers": [
+        "green"
+      ],
+      "hint": "The first group holds the color name."
+    }
+  ],
+  [
+    {
+      "name": "Make a shortcut",
+      "why": "In the preamble, newcommand lets you choose a new command name and the text that will replace it. The first group holds the new command, including its backslash.",
+      "example": "\\newcommand{\\club}{Chess Club}",
+      "effect": "Later, typing the club command prints Chess Club.",
+      "prompt": "Fill in the name that will let you use the command \\team. Include the backslash.",
+      "left": "\\newcommand{",
+      "right": "}{Blue Team}",
+      "answers": [
+        "\\team"
+      ],
+      "hint": "The first group is where the new command goes."
+    },
+    {
+      "name": "Give the shortcut an input",
+      "why": "A number in brackets after your command name says how many inputs it expects. Each input will come in its own pair of braces.",
+      "example": "\\newcommand{\\hello}[1]{Hello, #1}",
+      "effect": "This shortcut expects one input, such as a name. The next step explains where the input goes.",
+      "prompt": "How many inputs should a shortcut expect if you supply a first name and a last name separately?",
+      "left": "Number of inputs: ",
+      "right": "",
+      "answers": [
+        "2",
+        "two"
+      ],
+      "hint": "Count one input per name."
+    },
+    {
+      "name": "Use the first input",
+      "why": "Inside the definition, #1 is a placeholder. LaTeX replaces it with the first group supplied when the command is used.",
+      "example": "\\newcommand{\\hello}[1]{Hello, #1}",
+      "effect": "With Mia as the input, the result is “Hello, Mia”.",
+      "prompt": "Place the first input after Dear.",
+      "left": "\\newcommand{\\dear}[1]{Dear ",
+      "right": "}",
+      "answers": [
+        "#1"
+      ],
+      "hint": "Type a number sign followed by the input number."
+    },
+    {
+      "name": "Use your new command",
+      "why": "After defining a shortcut, call it like any other command. Its argument supplies the words that take the place of the placeholder.",
+      "example": "\\hello{Kai}",
+      "effect": "The greeting shortcut from the last example prints “Hello, Kai”.",
+      "prompt": "Make the same shortcut greet Noor.",
+      "left": "\\hello{",
+      "right": "}",
+      "answers": [
+        "Noor"
+      ],
+      "hint": "Only the name belongs in the braces."
+    }
+  ],
+  [
+    {
+      "name": "Define a statement type",
+      "why": "A theorem is a numbered mathematical statement. In the preamble, newtheorem takes a private environment name first and its printed heading second.",
+      "example": "\\newtheorem{claim}{Claim}",
+      "effect": "You will type claim in your file. The reader will see Claim followed by a number.",
+      "prompt": "Choose the printed heading Fact for a new statement type.",
+      "left": "\\newtheorem{fact}{",
+      "right": "}",
+      "answers": [
+        "Fact"
+      ],
+      "hint": "The second group controls what the reader sees."
+    },
+    {
+      "name": "Write the statement",
+      "why": "After defining a statement type, use its private name with begin and end. Put the statement itself between them.",
+      "example": "\\begin{claim}\nZero is even.\n\\end{claim}",
+      "effect": "The statement appears under a numbered Claim heading.",
+      "prompt": "Close the environment opened here.",
+      "left": "\\begin{fact}\nA square has four sides.\n\\end{",
+      "right": "}",
+      "answers": [
+        "fact"
+      ],
+      "hint": "Use the lowercase name from the opening line."
+    },
+    {
+      "name": "Introduce a proof",
+      "why": "Load amsthm in the preamble for the proof environment. It marks where the reasoning begins and adds a small square at the end.",
+      "example": "\\begin{proof}\n  …\n\\end{proof}",
+      "effect": "The dots are where your reasoning goes. The heading and closing mark are automatic.",
+      "prompt": "Name the environment for the reasoning after a statement.",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "proof"
+      ],
+      "hint": "Use the mathematical word for a justification."
+    }
+  ],
+  [
+    {
+      "name": "A clickable link",
+      "why": "In the preamble, load the hyperref package to make links work. Its href command takes a web address in the first group and the words the reader will see in the second.",
+      "example": "\\href{https://example.org}{Read more}",
+      "effect": "The reader sees Read more. Clicking those words opens the address.",
+      "prompt": "Make the link display the word Guide.",
+      "left": "\\href{https://example.org}{",
+      "right": "}",
+      "answers": [
+        "Guide"
+      ],
+      "hint": "Only the second group controls the visible words."
+    },
+    {
+      "name": "Show the address",
+      "why": "When the address itself should be visible, the url command needs only one input. Hyperref makes it clickable.",
+      "example": "\\url{https://example.org}",
+      "effect": "The address appears on the page as it is written.",
+      "prompt": "Name the command that displays the address itself.",
+      "left": "\\",
+      "right": "{https://example.org}",
+      "answers": [
+        "url"
+      ],
+      "hint": "Use the three-letter term for a web address."
+    },
+    {
+      "name": "A note at the bottom",
+      "why": "Put footnote right where you want a small raised marker. Its argument is the note that will appear at the bottom of the page.",
+      "example": "Snow fell.\\footnote{At noon.}",
+      "effect": "A tiny number appears after the period. The words At noon. move to the foot of the page.",
+      "prompt": "Choose the command that moves a note to the bottom.",
+      "left": "We left.\\",
+      "right": "{At dusk.}",
+      "answers": [
+        "footnote"
+      ],
+      "hint": "Combine foot and note."
+    }
+  ],
+  [
+    {
+      "name": "A list of sources",
+      "why": "For a short paper, put a thebibliography environment near the end. Its extra group is a width sample. A 9 reserves room for labels with one digit.",
+      "example": "\\begin{thebibliography}{9}\n  …\n\\end{thebibliography}",
+      "effect": "This sets up the list of references. The dots mark the place for the sources.",
+      "prompt": "Which sample reserves room for one digit, 9 or 99?",
+      "left": "\\begin{thebibliography}{",
+      "right": "}",
+      "answers": [
+        "9"
+      ],
+      "hint": "Count how many digits the sample contains."
+    },
+    {
+      "name": "Name a source",
+      "why": "Inside the bibliography, bibitem begins an entry. The braces contain a short private key. Write the public source details after the braces.",
+      "example": "\\bibitem{atlas} A. Lee, City Maps.",
+      "effect": "The reader sees a numbered source. The word atlas lets you refer to it elsewhere.",
+      "prompt": "Give this source the private key stars.",
+      "left": "\\bibitem{",
+      "right": "} J. Hill, The Night Sky.",
+      "answers": [
+        "stars"
+      ],
+      "hint": "Put the short key inside the braces."
+    },
+    {
+      "name": "Cite that source",
+      "why": "In your paragraph, cite looks up the key from a bibliography entry. The spelling must match exactly.",
+      "example": "See \\cite{atlas}.",
+      "effect": "If atlas is the first source, you see “See [1].” Inkstone compiles twice to resolve the number.",
+      "prompt": "Cite a source whose bibliography key is maps.",
+      "left": "See \\cite{",
+      "right": "}.",
+      "answers": [
+        "maps"
+      ],
+      "hint": "Enter the short key, without the printed number."
+    }
+  ],
+  [
+    {
+      "name": "Read an unknown command error",
+      "why": "“Undefined control sequence” means LaTeX did not recognize a command. Look just after the backslash for spelling mistakes. The bold command is spelled textbf.",
+      "example": "Mistyped: \\tetxbf{Ice}\nCorrect: \\textbf{Ice}",
+      "effect": "The corrected version prints Ice in bold. If the spelling is right, check whether the command requires a package.",
+      "prompt": "Repair only the missing letter in the command name.",
+      "left": "\\tex",
+      "right": "bf{Fog}",
+      "answers": [
+        "t"
+      ],
+      "hint": "Compare the first four letters with the word text."
+    },
+    {
+      "name": "When math appears in a sentence",
+      "why": "“Missing $ inserted” often means a math symbol was used as ordinary text. A caret needs math mode. Put the whole expression inside inline math markers.",
+      "example": "\\(t^3\\)",
+      "effect": "The caret raises 3 because t and its power are both inside math mode.",
+      "prompt": "Supply the missing opening pair before y.",
+      "left": "",
+      "right": "y^4\\)",
+      "answers": [
+        "\\("
+      ],
+      "hint": "Use a backslash followed by the opening parenthesis."
+    },
+    {
+      "name": "Match the boundaries",
+      "why": "An error saying one environment was ended by another means their names disagree. Look for the most recent opening that has no matching end.",
+      "example": "\\begin{itemize}\n\\item Tea\n\\end{itemize}",
+      "effect": "Both names match, so the bullet list closes cleanly.",
+      "prompt": "Repair only the closing name of this centered region.",
+      "left": "\\begin{center}\nRain\n\\end{",
+      "right": "}",
+      "answers": [
+        "center"
+      ],
+      "hint": "Copy the region name from the opening line."
+    }
+  ],
+  [
+    {
+      "name": "Start with a layout",
+      "why": "When facing a blank file, first choose the kind of page. The first line uses documentclass. A short paper usually uses article.",
+      "example": "\\documentclass{book}",
+      "effect": "This example selects the layout for a book. The rest of the file will use that layout.",
+      "prompt": "Change the layout to one for a short paper.",
+      "left": "\\documentclass{",
+      "right": "}",
+      "answers": [
+        "article"
+      ],
+      "hint": "Use the short-paper layout named above."
+    },
+    {
+      "name": "Find the setup area",
+      "why": "Between the layout line and the start of the printable body is the preamble. Put information you want to store here. The title command is one example.",
+      "example": "\\documentclass{article}\n\\title{Rain}\n\\begin{document}",
+      "effect": "Rain is saved as a title. The printable body begins on the third line.",
+      "prompt": "Does the title declaration belong before or after the document opening?",
+      "left": "Place it ",
+      "right": " the opening.",
+      "answers": [
+        "before"
+      ],
+      "hint": "The title is stored during setup."
+    },
+    {
+      "name": "Find the printable area",
+      "why": "Put commands that should produce visible content between the opening and closing document lines. The maketitle command prints the stored title.",
+      "example": "\\begin{document}\n\\maketitle\n\\end{document}",
+      "effect": "The title block is printed inside the body.",
+      "prompt": "Choose the command name that prints a stored title.",
+      "left": "\\",
+      "right": "",
+      "answers": [
+        "maketitle"
+      ],
+      "hint": "Combine make and title."
+    },
+    {
+      "name": "Give a formula room",
+      "why": "A displayed expression can stand on its own below a paragraph. Its square brackets need a backslash on each side.",
+      "example": "\\[ a=b \\]",
+      "effect": "The equation sits on a separate centered line.",
+      "prompt": "Supply the missing closing pair.",
+      "left": "\\[ p=q ",
+      "right": "",
+      "answers": [
+        "\\]"
+      ],
+      "hint": "Close the opening pair with the opposite square bracket."
+    }
+  ],
+  [
+    {
+      "name": "Introduce a measurement",
+      "why": "A lab note needs a heading that tells the reader which quantity you measured. Use section and put the quantity inside the braces.",
+      "example": "\\section{Travel time}",
+      "effect": "The heading names the measurement. LaTeX adds the number.",
+      "prompt": "Give this section the heading Distance.",
+      "left": "\\section{",
+      "right": "}",
+      "answers": [
+        "Distance"
+      ],
+      "hint": "Write the quantity you want to appear on the page."
+    },
+    {
+      "name": "Give the grid a number",
+      "why": "A tabular environment arranges cells. A surrounding table environment keeps the grid with its caption and allows it to move to a suitable place.",
+      "example": "\\begin{table}\n  …\n\\end{table}",
+      "effect": "The dots stand for the caption and grid. The outer region is the container for the whole table.",
+      "prompt": "Which environment goes on the outside, table or tabular?",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "table"
+      ],
+      "hint": "Choose the container for the whole object."
+    },
+    {
+      "name": "Label after the caption",
+      "why": "The caption creates a table number. A label remembers the most recently created number. That is why the caption needs to come first.",
+      "example": "\\caption{Times}\n\\label{tab:time}",
+      "effect": "The key tab:time now points to the table number.",
+      "prompt": "Which command name must come first to create a number?",
+      "left": "\\",
+      "right": "{Heights}\n\\label{tab:height}",
+      "answers": [
+        "caption"
+      ],
+      "hint": "First name the table for the reader, then save its number."
+    },
+    {
+      "name": "Connect data to prose",
+      "why": "Use ref to insert the table number into a sentence. Follow it with a specific observation so readers know what to look for.",
+      "example": "Table~\\ref{tab:time} shows a shorter trip.",
+      "effect": "The number is automatic. The observation comes from the writer.",
+      "prompt": "Refer to the table labeled tab:rain.",
+      "left": "Table~\\ref{",
+      "right": "} shows a drop.",
+      "answers": [
+        "tab:rain"
+      ],
+      "hint": "Use the complete key including its colon."
+    }
+  ],
+  [
+    {
+      "name": "Summarize the article",
+      "why": "An abstract is a short summary. In an article, put the abstract environment after the printed title and before the first section.",
+      "example": "\\begin{abstract}\nWe compare two routes.\n\\end{abstract}",
+      "effect": "The summary gets its own heading and spacing.",
+      "prompt": "Name the environment for a summary.",
+      "left": "\\begin{",
+      "right": "}",
+      "answers": [
+        "abstract"
+      ],
+      "hint": "Use the word for the short summary of a paper."
+    },
+    {
+      "name": "Prepare for aligned math",
+      "why": "Before writing equations in align, load the package that defines it. Package instructions belong in the preamble.",
+      "example": "\\usepackage{amsmath}",
+      "effect": "The align environment is ready to use in the body.",
+      "prompt": "Which package provides align?",
+      "left": "\\usepackage{",
+      "right": "}",
+      "answers": [
+        "amsmath"
+      ],
+      "hint": "Read the name between braces."
+    },
+    {
+      "name": "Make each line readable",
+      "why": "In an aligned calculation, mark the same relation on each row. The ampersand goes immediately before the relation that should line up.",
+      "example": "x+3 &= 7 \\\\\nx &= 4",
+      "effect": "The equals signs sit in one column, making the change easy to follow.",
+      "prompt": "Mark the alignment point on the second line.",
+      "left": "y+2 &= 8 \\\\\ny ",
+      "right": "= 6",
+      "answers": [
+        "&"
+      ],
+      "hint": "Copy the marker before the first equals sign."
+    },
+    {
+      "name": "Check a citation",
+      "why": "A citation with a question mark can mean its key is missing. Compare the name inside cite to the one inside bibitem. Both should point to the same source.",
+      "example": "\\cite{river}\n…\n\\bibitem{river} A. Park, River Maps.",
+      "effect": "The repeated key links the sentence to its source. The dots stand for the rest of the document.",
+      "prompt": "Match the key in the source entry.",
+      "left": "\\cite{",
+      "right": "}\n…\n\\bibitem{lake} T. Lee, Lake Maps.",
+      "answers": [
+        "lake"
+      ],
+      "hint": "Look inside the braces after bibitem."
+    },
+    {
+      "name": "Keep an editable copy",
+      "why": "A PDF shows the finished page. A .tex file keeps the instructions you typed. Use Export in the full editor to save either one.",
+      "example": "notes.tex → notes.pdf",
+      "effect": "Open the source to change your words. Share the PDF when you want someone to read the finished page.",
+      "prompt": "Which extension keeps the editable LaTeX instructions?",
+      "left": "report.",
+      "right": "",
+      "answers": [
+        "tex"
+      ],
+      "hint": "Use the three letters after the dot in the source filename."
+    }
+  ]
+]
